@@ -816,3 +816,20 @@ h1 .gold,h2 em,h3 em{padding:0 .16em .06em .04em;margin:0 -.12em -.06em -.04em;-
 .brand .bt small::before{content:"";width:10px;height:1.5px;background:var(--gold)}
 @media(max-width:720px){.brand .bt{gap:4px}.brand .bt small{font-size:8.5px;letter-spacing:.24em}.brand .bt small::before{width:7px}}
 .stat b span{font:inherit;letter-spacing:0;color:inherit}
+/* 24/7 badge: number and label sit together */
+.badge-247{align-content:center;gap:3px}
+.badge-247 small{margin-top:0}
+.jcard-wrap .badge-247{width:98px;height:98px;font-size:32px}
+.jcard-wrap .badge-247 small{font-size:13px;letter-spacing:.12em}
+/* phones: gentler, slower flash */
+@keyframes pillFlashSoft{50%{opacity:.08}}
+@keyframes icoFlashSoft{0%,100%{transform:none;box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{transform:scale(1.04);box-shadow:0 0 0 4px rgba(255,255,255,.14)}}
+@keyframes numFlashSoft{50%{opacity:.8}}
+@media(max-width:720px){
+  .jcard-wrap .badge-247{width:78px;height:78px;font-size:25px;top:-32px}
+  .jcard-wrap .badge-247 small{font-size:10.5px}
+  .pill::after,.fab a::after{animation-name:pillFlashSoft;animation-duration:2.4s}
+  .pill .pi,.fab .ph,.fab .wi,.tile.flash .ico{animation-name:icoFlashSoft;animation-duration:2.4s}
+  .pill::before,.fab a::before{animation-duration:3.2s}
+  .big-num{animation-name:numFlashSoft;animation-duration:2.4s}
+}
