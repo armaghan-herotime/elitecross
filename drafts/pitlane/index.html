@@ -69,7 +69,7 @@
           <div class="field" data-field style="--i:0"><label for="jName">Full name</label><input id="jName" name="Name" autocomplete="name" data-rule="required"><span class="err">Enter your name.</span></div>
           <div class="field" data-field style="--i:1"><label for="jPhone">Phone</label><input id="jPhone" name="Phone" type="tel" autocomplete="tel" data-rule="required|phone"><span class="err">Enter a UK phone number.</span></div>
           <div class="field full" data-field style="--i:2"><label for="jIssue">What's the issue?</label><select id="jIssue" name="Problem" data-rule="required"></select><span class="err">Pick the issue.</span></div>
-          <div class="field full" style="--i:3"><label>Tyre size</label><div class="size"><select id="jw" name="Width" aria-label="Width"></select><select id="jp" name="Profile" aria-label="Profile"></select><select id="jr" name="Rim" aria-label="Rim size"></select></div><label class="check"><input type="checkbox" id="jUnsure"> I don't know my tyre size</label></div>
+          <div class="field full" style="--i:3"><label>Tyre size<span class="ts"><input id="jSize" name="TyreSize" data-tyre placeholder="Start typing, e.g. 205" inputmode="numeric" autocomplete="off" spellcheck="false"><ul class="ts-list" role="listbox" hidden></ul></span></label><label class="check"><input type="checkbox" id="jUnsure"> I don't know my tyre size</label></div>
           <div class="field full" data-field style="--i:4"><label for="jPost">Postcode</label><input id="jPost" name="Postcode" autocomplete="postal-code" data-rule="required|postcode"><span class="err">Enter a full UK postcode.</span></div>
           <button class="btn btn-gold">Send my details</button>
         </form>
@@ -223,6 +223,7 @@
 <script src="../shared/data.js"></script>
 <script src="assets/fleet.js"></script>
 <script src="assets/svc-art.js"></script>
+<script src="assets/tyresize.js"></script>
 <script src="assets/finder.js"></script>
 <script>
 (function(){
@@ -263,13 +264,12 @@
 
   // hero job card  // hero job card
   $("#jIssue").innerHTML = '<option value="">Choose…</option>' + issues.map(function(x){ return "<option>" + x[1] + "</option>"; }).join("");
-  opts($("#jw"), 135, 335, 10, 205); opts($("#jp"), 25, 80, 5, 55); opts($("#jr"), 13, 23, 1, 16);
   var jUnsure = $("#jUnsure");
-  jUnsure.addEventListener("change", function(){ ["#jw","#jp","#jr"].forEach(function(x){ $(x).disabled = jUnsure.checked; }); });
+  jUnsure.addEventListener("change", function(){ $("#jSize").disabled = jUnsure.checked; });
   $("#jform").addEventListener("submit", function(e){
     e.preventDefault();
     if (!E.validate(this)) return;
-    var d = new FormData(this), data = { Name: d.get("Name"), Phone: d.get("Phone"), Problem: d.get("Problem"), "Tyre size": jUnsure.checked ? "Not sure" : d.get("Width") + "/" + d.get("Profile") + " R" + d.get("Rim"), Postcode: d.get("Postcode").toUpperCase() };
+    var d = new FormData(this), data = { Name: d.get("Name"), Phone: d.get("Phone"), Problem: d.get("Problem"), "Tyre size": jUnsure.checked ? "Not sure" : (d.get("TyreSize") || "").trim() || "Not given", Postcode: d.get("Postcode").toUpperCase() };
     $("#jSend").href = E.submitLead(data);
     this.hidden = true; $("#jdone").hidden = false;
   });

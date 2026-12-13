@@ -37,22 +37,20 @@
 
   // lead forms: issue list, tyre size pickers, validation, WhatsApp hand-off
   var issues = ["Flat or puncture", "Blowout", "Worn or damaged tyres", "New tyres fitted", "Locking nut problem", "Vibration / balancing", "EV or Tesla tyres", "Something else"];
-  function opts(el, from, to, step, def){ var h = ""; for (var v = from; v <= to; v += step) h += "<option" + (v === def ? " selected" : "") + ">" + v + "</option>"; el.innerHTML = h; }
   $$("form[data-lead]").forEach(function(f){
     var sel = f.querySelector("select[name=Problem]");
     if (sel) {
       var def = f.getAttribute("data-issue");
       sel.innerHTML = '<option value="">Choose…</option>' + issues.map(function(x){ return "<option" + (x === def ? " selected" : "") + ">" + x + "</option>"; }).join("");
     }
-    var w = f.querySelector("[name=Width]"), unsure = f.querySelector("[data-unsure]");
-    if (w) { opts(w, 135, 335, 10, 205); opts(f.querySelector("[name=Profile]"), 25, 80, 5, 55); opts(f.querySelector("[name=Rim]"), 13, 23, 1, 16); }
-    if (unsure) unsure.addEventListener("change", function(){ $$(".size select", f).forEach(function(s){ s.disabled = unsure.checked; }); });
+    var w = f.querySelector("[name=TyreSize]"), unsure = f.querySelector("[data-unsure]");
+    if (unsure && w) unsure.addEventListener("change", function(){ w.disabled = unsure.checked; });
     f.addEventListener("submit", function(e){
       e.preventDefault();
       if (!E.validate(f)) return;
       var d = new FormData(f), data = { Page: f.getAttribute("data-lead") };
-      d.forEach(function(v, k){ if (["Width", "Profile", "Rim"].indexOf(k) < 0 && String(v).trim()) data[k] = String(v).trim(); });
-      if (w) data["Tyre size"] = unsure && unsure.checked ? "Not sure" : d.get("Width") + "/" + d.get("Profile") + " R" + d.get("Rim");
+      d.forEach(function(v, k){ if (k !== "TyreSize" && String(v).trim()) data[k] = String(v).trim(); });
+      if (w) data["Tyre size"] = unsure && unsure.checked ? "Not sure" : (d.get("TyreSize") || "").trim() || "Not given";
       if (data.Postcode) data.Postcode = data.Postcode.toUpperCase();
       var done = f.parentNode.querySelector(".done");
       done.querySelector("[data-send]").href = E.submitLead(data);

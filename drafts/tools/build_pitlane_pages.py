@@ -104,6 +104,7 @@ def page(slug, title, desc, body, scripts=()):
 
 <script src="{p}../shared/data.js"></script>
 <script src="{p}assets/svc-art.js"></script>
+<script src="{p}assets/tyresize.js"></script>
 {extra}<script src="{p}assets/page.js"></script>
 </body>
 </html>
@@ -153,7 +154,7 @@ def lead_card(page_name, issue="", title="Get a fitter out", sub="Tell us what's
           <div class="field" data-field style="--i:0"><label>Full name<input name="Name" autocomplete="name" data-rule="required"></label><span class="err">Enter your name.</span></div>
           <div class="field" data-field style="--i:1"><label>Phone<input name="Phone" type="tel" autocomplete="tel" data-rule="required|phone"></label><span class="err">Enter a UK phone number.</span></div>
           <div class="field full" data-field style="--i:2"><label>What's the issue?<select name="Problem" data-rule="required"></select></label><span class="err">Pick the issue.</span></div>
-          <div class="field full" style="--i:3"><label>Tyre size</label><div class="size"><select name="Width" aria-label="Width"></select><select name="Profile" aria-label="Profile"></select><select name="Rim" aria-label="Rim size"></select></div><label class="check"><input type="checkbox" data-unsure> I don't know my tyre size</label></div>
+          <div class="field full" style="--i:3"><label>Tyre size<span class="ts"><input name="TyreSize" data-tyre placeholder="Start typing, e.g. 205" inputmode="numeric" autocomplete="off" spellcheck="false"><ul class="ts-list" role="listbox" hidden></ul></span></label><label class="check"><input type="checkbox" data-unsure> I don't know my tyre size</label></div>
           <div class="field full" data-field style="--i:4"><label>Postcode<input name="Postcode" autocomplete="postal-code" data-rule="required|postcode"></label><span class="err">Enter a full UK postcode.</span></div>
           <button class="btn btn-gold">Send my details</button>
         </form>
@@ -397,7 +398,7 @@ def contact():
     <div class="field" data-field><label>Email (optional)<input name="Email" type="email" autocomplete="email" data-rule="email"></label><span class="err">Check your email address.</span></div>
     <div class="field" data-field><label>Postcode<input name="Postcode" autocomplete="postal-code" data-rule="required|postcode"></label><span class="err">Enter a full UK postcode.</span></div>
     <div class="field full" data-field><label>What do you need?<select name="Problem" data-rule="required"></select></label><span class="err">Pick an option.</span></div>
-    <div class="field full"><label>Tyre size</label><div class="size"><select name="Width" aria-label="Width"></select><select name="Profile" aria-label="Profile"></select><select name="Rim" aria-label="Rim size"></select></div><label class="check"><input type="checkbox" data-unsure> I don't know my tyre size</label></div>
+    <div class="field full"><label>Tyre size<span class="ts"><input name="TyreSize" data-tyre placeholder="Start typing, e.g. 205" inputmode="numeric" autocomplete="off" spellcheck="false"><ul class="ts-list" role="listbox" hidden></ul></span></label><label class="check"><input type="checkbox" data-unsure> I don't know my tyre size</label></div>
     <div class="field full"><label>Anything else?<textarea name="Message" rows="4" placeholder="Vehicle, location details, best time to call…"></textarea></label></div>
     <button class="btn btn-gold">Send my details</button>
   </form>
