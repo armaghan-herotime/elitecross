@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EliteCross · Mobile tyre fitting, on your schedule</title>
+<meta name="description" content="Book a mobile tyre fitter in minutes. EliteCross fits tyres, repairs punctures and balances wheels at your home, work or roadside, 24/7 across the UK.">
+<link rel="icon" href="../shared/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606;--tile:#111;--tile2:#171717;--edge:rgba(255,255,255,.07);--edge2:rgba(255,255,255,.13);
+  --gold:#d4a537;--gold-hi:#f4d88c;--gold-lo:#94701f;--gold-grad:linear-gradient(135deg,#f4d88c,#d4a537 48%,#94701f);
+  --text:#f1ede6;--mut:#8f897d;--ok:#3ddc84;
+  --disp:'Unbounded',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;
+  --r:28px;--ease:cubic-bezier(.2,.9,.25,1);--spring:cubic-bezier(.34,1.56,.64,1);--max:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(ellipse at 50% 0,rgba(212,165,55,.16),transparent 60%);pointer-events:none;z-index:-1}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.ic{width:22px;height:22px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(34px,4.6vw,64px)}
+.gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);font:500 13px/1 var(--body);color:var(--mut)}
+.tag b{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+
+/* tiles + spotlight */
+.tile{position:relative;border-radius:var(--r);background:var(--tile);box-shadow:inset 0 0 0 1px var(--edge);overflow:hidden;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(212,165,55,.14),transparent 45%);opacity:0;transition:opacity .4s;z-index:-1;pointer-events:none}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(244,216,140,.7),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.spot:hover::before,.spot:hover::after{opacity:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;font:700 15px/1 var(--body);transition:transform .4s var(--spring),box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold-grad);color:#0a0a0a;box-shadow:0 10px 30px -10px rgba(212,165,55,.7)}
+.btn-gold:hover{box-shadow:0 18px 40px -10px rgba(212,165,55,.9)}
+.btn-soft{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--edge2)}
+.btn-soft:hover{background:rgba(255,255,255,.11)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;z-index:60;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;background:rgba(17,17,17,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--edge2),0 20px 40px rgba(0,0,0,.4);animation:navIn .9s var(--spring) both}
+@keyframes navIn{from{transform:translate(-50%,-140%)}}
+.nav .home img{width:42px;height:42px;transition:transform .6s var(--spring)}
+.nav .home:hover img{transform:rotate(-25deg) scale(1.05)}
+.links{position:relative;display:flex}
+.links a{position:relative;z-index:1;padding:10px 16px;border-radius:999px;font:500 14px/1 var(--body);color:var(--mut);transition:color .3s;white-space:nowrap}
+.links a.on{color:#0a0a0a}
+.links .ind{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:999px;background:var(--gold-grad);transition:transform .55s var(--spring),width .55s var(--spring),opacity .3s;opacity:0}
+.nav .btn{height:42px;padding:0 18px;font-size:14px}
+
+/* hero bento */
+.hero{padding:110px 0 40px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(170px,auto);gap:14px}
+.t-main{grid-column:span 2;grid-row:span 2;padding:40px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 120% at 0 0,#1b1813,#0e0e0e 60%)}
+.t-main h1{font-size:clamp(36px,4vw,58px);margin:26px 0 20px}
+.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.12em;white-space:nowrap}
+.rot span{grid-area:1/1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(110%);transition:transform .8s var(--ease)}
+.rot span.on{transform:none}
+.rot span.out{transform:translateY(-110%)}
+.t-main p{color:var(--mut);max-width:460px;font-size:17px}
+.t-main .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.t-logo{grid-row:span 2;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(212,165,55,.22),transparent 62%),var(--tile);perspective:800px}
+.t-logo img{width:78%;max-width:260px;transition:transform .2s ease-out;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px}}
+.t-logo .orbit{position:absolute;inset:8%;border-radius:50%;border:1px dashed rgba(212,165,55,.25);animation:spin 30s linear infinite}
+.t-logo .orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.t-clock{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.t-clock .time{font:700 44px/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.t-clock .time span{animation:blink 1s steps(1) infinite}
+.t-clock small{color:var(--mut)}
+.t-call{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:var(--gold-grad);color:#0a0a0a;transition:transform .5s var(--spring)}
+.t-call:hover{transform:scale(1.025)}
+.t-call .row{display:flex;justify-content:space-between;align-items:flex-start}
+.t-call .ring{width:48px;height:48px;border-radius:50%;background:#0a0a0a;color:var(--gold-hi);display:grid;place-items:center;animation:ring 2.4s infinite}
+.t-call .ring svg{width:20px;height:20px}
+@keyframes ring{0%,60%,100%{transform:none}65%,75%{transform:rotate(-14deg)}70%,80%{transform:rotate(14deg)}}
+.t-call b{font:700 26px/1.1 var(--disp);letter-spacing:-.03em}
+.t-call small{font-weight:700;opacity:.7}
+.t-size{grid-column:span 2;padding:26px 28px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.size-code{font:700 clamp(30px,3.4vw,46px)/1 var(--disp);letter-spacing:-.03em;display:flex;gap:2px;white-space:nowrap}
+.size-code button{background:none;border:0;cursor:pointer;padding:6px 4px;border-radius:10px;font:inherit;transition:background .3s,color .3s}
+.size-code button.on,.size-code button:hover{background:rgba(212,165,55,.15);color:var(--gold-hi)}
+.size-code span{padding:6px 0;color:var(--mut)}
+.size-info small{display:block;color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-bottom:6px}
+.size-info p{color:var(--mut);min-height:52px;transition:opacity .3s}
+.t-wa{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:#0f1d14;box-shadow:inset 0 0 0 1px rgba(61,220,132,.2)}
+.t-wa svg{width:40px;height:40px;color:#3ddc84}
+.t-wa b{font:700 22px/1.1 var(--disp)}
+.t-wa small{color:#8fbf9f}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(30px) scale(.97);filter:blur(8px);transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+[data-reveal].in{opacity:1;transform:none;filter:none}
+.hero .tile{animation:tileIn .9s var(--ease) backwards;animation-delay:calc(var(--i,0)*80ms + .2s)}
+@keyframes tileIn{from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(10px)}}
+
+.sec{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--mut);max-width:440px}
+
+/* service finder */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);font:500 14px var(--body);color:var(--mut);transition:background .3s,color .3s,box-shadow .3s}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);color:#0a0a0a;box-shadow:none}
+.chip em{font-style:normal;opacity:.55;margin-left:6px}
+.find{margin-left:auto;position:relative}
+.find input{height:44px;width:260px;border-radius:999px;border:0;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);padding:0 18px 0 44px;outline:0;transition:box-shadow .3s,width .5s var(--ease)}
+.find input:focus{box-shadow:inset 0 0 0 1.5px var(--gold);width:300px}
+.find svg{position:absolute;left:16px;top:13px;width:18px;height:18px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc{padding:24px;display:flex;flex-direction:column;min-height:250px}
+.svc .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(212,165,55,.1);color:var(--gold-hi);margin-bottom:22px;transition:transform .5s var(--spring)}
+.svc:hover .ico{transform:rotate(-10deg) scale(1.1)}
+.svc .cat{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.svc h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px;font-weight:500}
+.svc p{color:var(--mut);font-size:15px;flex:1}
+.svc .more{margin-top:18px;display:flex;justify-content:space-between;align-items:center}
+.svc .more button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font-weight:700;font-size:14px;color:var(--gold-hi)}
+.svc .more button svg{width:16px;height:16px;transition:transform .4s var(--spring)}
+.svc .more button:hover svg{transform:translateX(5px)}
+.svc .more .info{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);justify-content:center;color:var(--mut)}
+.svc .back{position:absolute;inset:0;padding:24px;background:#161410;display:flex;flex-direction:column;gap:12px;transform:translateY(101%);transition:transform .6s var(--ease)}
+.svc.open .back{transform:none}
+.svc .back p{color:#c9c2b4;font-size:15px;flex:0}
+.svc .back ul{list-style:none;display:grid;gap:6px;flex:1}
+.svc .back li{display:flex;gap:8px;align-items:center;font-size:14px}
+.svc .back li svg{width:16px;height:16px;color:var(--gold)}
+.empty{display:none;padding:50px;text-align:center;color:var(--mut)}
+.empty.on{display:block}
+
+/* stepper */
+.stepper{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{text-align:left;border:0;cursor:pointer;padding:22px 24px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--edge);transition:background .4s}
+.step .top{display:flex;align-items:center;gap:14px}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--disp);background:rgba(255,255,255,.06);transition:background .4s,color .4s}
+.step h3{font-size:18px;font-weight:500;letter-spacing:-.02em}
+.step p{color:var(--mut);font-size:15px;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .4s,margin .4s}
+.step .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:16px;overflow:hidden}
+.step .bar i{display:block;height:100%;width:0;background:var(--gold-grad)}
+.step.on{background:var(--tile2)}
+.step.on .n{background:var(--gold);color:#0a0a0a}
+.step.on p{max-height:90px;opacity:1;margin-top:10px}
+.stage{display:grid;place-items:center;min-height:440px;background:radial-gradient(circle at 50% 50%,rgba(212,165,55,.12),transparent 60%),var(--tile)}
+.stage .art{position:relative;width:260px;height:260px;display:grid;place-items:center}
+.stage .art svg.big{width:96px;height:96px;color:var(--gold-hi);animation:artIn .7s var(--spring)}
+@keyframes artIn{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
+.stage .r{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(212,165,55,.2);animation:pulse 3s ease-out infinite}
+.stage .r:nth-child(2){animation-delay:1s}.stage .r:nth-child(3){animation-delay:2s}
+@keyframes pulse{from{transform:scale(.45);opacity:1}to{transform:scale(1.25);opacity:0}}
+.stage .cap{position:absolute;bottom:28px;left:0;right:0;text-align:center;font:700 13px var(--disp);letter-spacing:.18em;color:var(--mut)}
+
+/* why bento */
+.why{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
+.why .tile{padding:26px;display:flex;flex-direction:column;justify-content:flex-end}
+.why .tile:nth-child(1){grid-column:span 2;grid-row:span 2;background:radial-gradient(100% 100% at 100% 0,rgba(212,165,55,.22),transparent 55%),var(--tile)}
+.why .tile:nth-child(1) h3{font-size:clamp(30px,3vw,44px)}
+.why .tile:nth-child(1) p{font-size:18px}
+.why .tile:nth-child(6){grid-column:span 2}
+.why .ico{position:absolute;top:24px;left:26px;color:var(--gold-hi)}
+.why .ico svg{width:30px;height:30px}
+.why .tile:nth-child(1) .ico svg{width:56px;height:56px}
+.why h3{font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:4px}
+.why p{color:var(--mut);font-size:15px}
+
+/* brands columns */
+.brandbox{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.brandbox .intro{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.brandbox .intro p{color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;height:440px;padding:0 14px;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.col{display:flex;flex-direction:column;gap:12px;animation:up 30s linear infinite}
+.col:nth-child(2){animation-direction:reverse;animation-duration:36s}
+.col:nth-child(3){animation-duration:26s}
+.cols:hover .col{animation-play-state:paused}
+@keyframes up{to{transform:translateY(-50%)}}
+.col span{flex:0 0 auto;height:86px;border-radius:20px;display:grid;place-items:center;background:var(--tile2);box-shadow:inset 0 0 0 1px var(--edge);font:700 16px var(--disp);letter-spacing:-.02em;color:#cfc8ba;transition:color .3s,background .3s}
+.col span:hover{color:#0a0a0a;background:var(--gold-grad)}
+
+/* coverage + about */
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.cov{padding:36px}
+.cov .cities{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.cov .cities span{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);font-size:14px;opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s var(--spring),background .3s,color .3s;transition-delay:calc(var(--i)*30ms)}
+.cov.in .cities span{opacity:1;transform:none}
+.cov .cities span:hover{background:var(--gold);color:#0a0a0a}
+.pc{display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);max-width:440px}
+.pc input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0 14px;text-transform:uppercase}
+.pc .btn{height:46px}
+.pc.bad{box-shadow:inset 0 0 0 1.5px #ff6b5a;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pc-out{margin-top:14px;min-height:26px;font-weight:500}
+.pc-out.ok{color:var(--ok)}.pc-out.no{color:#ff6b5a}
+.about{padding:36px;display:flex;flex-direction:column;gap:16px}
+.about p{color:var(--mut)}
+.about p strong{color:var(--text);font-weight:500}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1.3fr;gap:14px}
+.book .side{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;background:radial-gradient(120% 90% at 0 100%,rgba(212,165,55,.18),transparent 55%),var(--tile)}
+.book .side p{color:var(--mut)}
+.book .side .tel{font:700 clamp(26px,2.6vw,36px) var(--disp);letter-spacing:-.03em}
+.book form,.book .done{padding:36px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);margin-bottom:22px}
+.seg input{position:absolute;opacity:0}
+.seg label{position:relative;z-index:1;height:44px;display:grid;place-items:center;cursor:pointer;font-weight:500;font-size:14px;color:var(--mut);transition:color .3s}
+.seg input:checked+label{color:#0a0a0a}
+.seg input:focus-visible+label{outline:2px solid var(--gold);border-radius:999px}
+.seg .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--gold-grad);transition:transform .5s var(--spring)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13px;color:var(--mut);font-weight:500}
+.f input,.f select,.f textarea{height:52px;padding:0 16px;border-radius:16px;border:0;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--edge);outline:0;transition:box-shadow .3s,background .3s;color-scheme:dark}
+.f textarea{height:96px;padding:14px 16px;resize:vertical}
+.f select option{background:#151515}
+.f input:focus,.f select:focus,.f textarea:focus{box-shadow:inset 0 0 0 1.5px var(--gold);background:rgba(212,165,55,.05)}
+.f .err{display:none;font-size:13px;color:#ff6b5a}
+.f.bad input{box-shadow:inset 0 0 0 1.5px #ff6b5a}
+.f.bad .err{display:block}
+.when{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease);grid-column:1/-1}
+.when.on{grid-template-rows:1fr}
+.when>div{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.book form .btn{margin-top:20px;width:100%}
+.done{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;min-height:100%}
+.done.on{display:flex;animation:tileIn .7s var(--ease)}
+.done .check{width:90px;height:90px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;color:#0a0a0a;animation:pop .7s var(--spring)}
+.done .check svg{width:44px;height:44px;stroke-width:2.6}
+@keyframes pop{from{transform:scale(0)}}
+.done p{color:var(--mut);max-width:380px}
+
+footer{padding:60px 0 120px;border-top:1px solid var(--edge);margin-top:60px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot .brand{display:flex;align-items:center;gap:14px;font:700 20px var(--disp);letter-spacing:-.03em}
+.foot .brand img{width:54px;height:54px}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.foot nav a:hover{color:var(--gold-hi)}
+.legal{margin-top:30px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:8px;padding:8px;border-radius:24px;background:rgba(17,17,17,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--edge2)}
+.dock a{flex:1;height:50px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
+.dock a:first-child{background:var(--gold-grad);color:#0a0a0a}
+.dock a:last-child{background:#16a34a;color:#fff}
+.dock svg{width:18px;height:18px}
+.cookie{position:fixed;right:16px;top:86px;z-index:70;width:340px;padding:20px;border-radius:22px;background:rgba(20,20,20,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--edge2),0 30px 60px rgba(0,0,0,.5);transform:translateX(120%);transition:transform .7s var(--spring)}
+.cookie.show{transform:none}
+.cookie p{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.cookie b{font-family:var(--disp);font-weight:500}
+.cookie div{display:flex;gap:8px}
+.cookie .btn{height:42px;flex:1;font-size:13px;padding:0 12px}
+
+@media(max-width:1100px){
+  .links a:nth-child(n+4){display:none}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .t-logo{grid-row:span 1;min-height:240px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:repeat(2,1fr)}
+  .why .tile:nth-child(6){grid-column:span 1}
+  .stepper,.brandbox,.duo,.book{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .links,.nav .btn .txt{display:none}.nav .btn{width:42px;padding:0}
+  .nav{left:12px;right:12px;transform:none;justify-content:space-between;animation:none}
+  .hero{padding-top:96px}
+  .bento{grid-template-columns:1fr 1fr}
+  .t-main,.t-size{grid-column:1/-1}
+  .t-main{padding:28px}
+  .t-logo{grid-column:1/-1}
+  .t-size{grid-template-columns:1fr;gap:14px}
+  .grid,.why{grid-template-columns:1fr}
+  .why .tile:nth-child(1){grid-column:auto}
+  .find{margin-left:0;width:100%}.find input,.find input:focus{width:100%}
+  .fgrid,.when>div{grid-template-columns:1fr}
+  .sec{padding:80px 0}
+  .stage{min-height:300px}
+  .cols{height:340px}
+  .dock{display:flex}
+  .cookie{left:12px;right:12px;width:auto;top:auto;bottom:84px;transform:translateY(160%)}
+  .cookie.show{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="home" aria-label="EliteCross home"><img src="../shared/elitecross-logo.png" alt="EliteCross Mobile Tyre Fitting logo" width="42" height="42"></a>
+  <nav class="links" id="links" aria-label="Main">
+    <span class="ind" id="ind"></span>
+    <a href="#services">Services</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#coverage">Coverage</a><a href="#book">Book</a>
+  </nav>
+  <a class="btn btn-gold" data-tel href="#"><span data-icon="phone"></span><span class="txt">Call 24/7</span></a>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+  <div class="bento">
+    <div class="tile t-main spot" style="--i:0">
+      <div>
+        <span class="tag"><b></b>Technicians available now</span>
+        <h1>Tyres fitted on your <span class="rot" id="rot"><span class="on">driveway.</span><span>roadside.</span><span>work.</span><span>schedule.</span></span></h1>
+        <p>EliteCross brings new tyres, puncture repairs and wheel balancing to wherever your car is. Day or night, across the UK.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#book">Book a fitter <span data-icon="arrow"></span></a>
+        <a class="btn btn-soft" href="#services">Browse services</a>
+      </div>
+    </div>
+    <div class="tile t-logo" id="tilt" style="--i:1"><div class="orbit"><i></i></div><img src="../shared/elitecross-logo.png" alt="" width="260" height="260"></div>
+    <div class="tile t-clock spot" style="--i:2">
+      <small>UK time right now</small>
+      <div class="time" id="clock">--<span>:</span>--</div>
+      <span class="tag" style="align-self:flex-start"><b></b>We're open</span>
+    </div>
+    <a class="tile t-call" data-tel href="#" style="--i:3">
+      <div class="row"><small>CALL 24/7</small><span class="ring" data-icon="phone"></span></div>
+      <b data-phone></b>
+    </a>
+    <div class="tile t-size spot" style="--i:4">
+      <div class="size-code" id="sizeCode" role="group" aria-label="Tyre size explained">
+        <button data-k="w" class="on">205</button><span>/</span><button data-k="p">55</button><button data-k="r">R</button><button data-k="d">16</button>
+      </div>
+      <div class="size-info" aria-live="polite"><small id="sizeK">Width</small><p id="sizeV">Tyre width in millimetres, wall to wall. You'll find the full size printed on your tyre's sidewall.</p></div>
+    </div>
+    <a class="tile t-wa" data-wa href="#" style="--i:5"><span data-wa-ic></span><div><b>WhatsApp</b><br><small>Send a photo of your tyre</small></div></a>
+  </div>
+</section>
+
+<section class="sec wrap" id="services">
+  <div class="head" data-reveal><h2>Find your <span class="gold">service</span></h2><p>Sixteen tyre services, all done on location. Filter by type or search for what you need.</p></div>
+  <div class="tools" data-reveal style="--i:1">
+    <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <label class="find"><span data-icon="search" style="display:contents"></span><input id="q" type="search" placeholder="Search services…" aria-label="Search services"></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No match. Call us on <a data-tel href="#" data-phone style="color:var(--gold-hi)"></a> and we'll help.</p>
+</section>
+
+<section class="sec wrap" id="how">
+  <div class="head" data-reveal><h2>How it <span class="gold">works</span></h2><p>Four steps from phone call to back on the road. No garage, no tow truck.</p></div>
+  <div class="stepper" data-reveal style="--i:1">
+    <div class="steps" id="steps"></div>
+    <div class="tile stage" id="stage"><div class="art"><span class="r"></span><span class="r"></span><span class="r"></span><span id="stageIc"></span></div><div class="cap" id="stageCap"></div></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="why">
+  <div class="head" data-reveal><h2>Why <span class="gold">EliteCross</span></h2><p>Fast response, fair prices and proper workmanship, with no unnecessary delays or hidden charges.</p></div>
+  <div class="why" id="whyGrid"></div>
+</section>
+
+<section class="sec wrap" aria-label="Tyre brands" style="padding-top:20px">
+  <div class="brandbox">
+    <div class="tile intro" data-reveal>
+      <h2>Brands we <span class="gold">fit</span></h2>
+      <p>Budget, mid-range and premium tyres for cars, SUVs, 4x4s, EVs and vans. Not sure which to choose? Ask your technician.</p>
+      <a class="btn btn-soft" style="align-self:flex-start" href="#book">Ask for a quote</a>
+    </div>
+    <div class="tile" data-reveal style="--i:1;padding-top:0"><div class="cols" id="cols"></div></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="coverage" style="padding-top:20px">
+  <div class="duo">
+    <div class="tile cov spot" id="cov">
+      <h2 data-reveal>UK-wide <span class="gold">coverage</span></h2>
+      <div class="cities" id="cities"></div>
+      <form class="pc" id="pc" novalidate><input id="pcIn" placeholder="Enter your postcode" aria-label="Postcode" autocomplete="postal-code"><button class="btn btn-gold">Check</button></form>
+      <p class="pc-out" id="pcOut" aria-live="polite"></p>
+    </div>
+    <div class="tile about spot" data-reveal style="--i:1">
+      <span class="tag" style="align-self:flex-start">About EliteCross</span>
+      <h3 style="font-size:28px">Premium mobile tyre care</h3>
+      <p><strong>EliteCross</strong> is a professional 24/7 mobile tyre fitting and emergency roadside tyre assistance service covering the whole UK.</p>
+      <p>We specialise in mobile tyre replacement, puncture repairs, emergency flat tyre help and locking wheel nut removal, with fully equipped vans that come to your home, workplace or roadside.</p>
+      <p>Our goal: <strong>fast, reliable and affordable</strong> tyre services that get you safely back on the road without a garage visit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="book">
+  <div class="book">
+    <div class="tile side" data-reveal>
+      <div><h2>Book a <span class="gold">fitter</span></h2><p style="margin-top:16px">Fill this in and your request opens in WhatsApp, ready to send. A technician replies with a price and arrival time.</p></div>
+      <div><small style="color:var(--mut)">Emergency? Skip the form.</small><a class="tel" data-tel href="#" style="display:block" data-phone></a></div>
+    </div>
+    <div class="tile" data-reveal style="--i:1">
+      <form id="bookForm" novalidate>
+        <div class="seg" role="radiogroup" aria-label="When do you need us?">
+          <input type="radio" name="When" id="w1" value="Right now" checked><label for="w1">Right now</label>
+          <input type="radio" name="When" id="w2" value="Later today"><label for="w2">Later today</label>
+          <input type="radio" name="When" id="w3" value="Book ahead"><label for="w3">Book ahead</label>
+          <span class="knob" id="knob"></span>
+        </div>
+        <div class="fgrid">
+          <div class="when" id="when"><div>
+            <div class="f"><label for="bDate">Date</label><input type="date" id="bDate" name="Date"></div>
+            <div class="f"><label for="bTime">Preferred time</label><input type="time" id="bTime" name="Time" value="09:00"></div>
+          </div></div>
+          <div class="f" data-field><label for="bName">Name</label><input id="bName" name="Name" autocomplete="name" data-rule="required"><span class="err">Please add your name.</span></div>
+          <div class="f" data-field><label for="bPhone">Phone</label><input id="bPhone" name="Phone" type="tel" autocomplete="tel" data-rule="required|phone"><span class="err">Enter a valid UK phone number.</span></div>
+          <div class="f" data-field><label for="bPost">Postcode</label><input id="bPost" name="Postcode" autocomplete="postal-code" data-rule="required|postcode"><span class="err">Enter a full UK postcode.</span></div>
+          <div class="f"><label for="bSvc">Service</label><select id="bSvc" name="Service"></select></div>
+          <div class="f full"><label for="bMsg">Tyre size or details (optional)</label><textarea id="bMsg" name="Details" placeholder="e.g. 205/55 R16, nearside front"></textarea></div>
+        </div>
+        <button class="btn btn-gold" type="submit">Continue to WhatsApp <span data-icon="arrow"></span></button>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <div class="check" data-icon="check"></div>
+        <h3 style="font-size:28px">Request ready</h3>
+        <p>Tap below to send it to our team on WhatsApp. For emergencies, calling is fastest.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-gold" id="sendWa" href="#" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn btn-soft" id="again" type="button">Edit request</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand"><img src="../shared/elitecross-logo.png" alt="" width="54" height="54" loading="lazy">EliteCross</a>
+      <nav aria-label="Footer"><a href="#services">Services</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#coverage">Coverage</a><a data-tel href="#" data-phone></a><a data-email href="#"></a></nav>
+    </div>
+    <div class="legal"><span>&copy; <span data-year></span> EliteCross Mobile Tyre Fitting. Open 24/7.</span><span><a href="#">Privacy</a> · <a href="#">Cookies</a> · <a href="#">Terms</a></span></div>
+  </div>
+</footer>
+
+<div class="dock"><a data-tel href="#"><span data-icon="phone"></span>Call</a><a data-wa href="#">WhatsApp</a></div>
+<div class="cookie" id="cookie" hidden role="dialog" aria-label="Cookie consent"><b>Cookies</b><p>Essential cookies keep this site working. Allow analytics too so we can improve it?</p><div><button class="btn btn-gold" data-consent="all">Allow</button><button class="btn btn-soft" data-consent="essential">Essential only</button></div></div>
+
+<script src="../shared/data.js"></script>
+<script>
+(function(){
+  var E = EC, $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+  function icons(){ $$("[data-icon]").forEach(function(el){ if (!el.firstChild) el.innerHTML = E.icon(el.dataset.icon); }); $$("[data-wa-ic]").forEach(function(el){ el.outerHTML = E.WA; }); }
+  icons();
+
+  // spotlight follows the pointer on any .spot tile
+  document.addEventListener("pointermove", function(e){
+    var t = e.target.closest && e.target.closest(".spot"); if (!t) return;
+    var r = t.getBoundingClientRect();
+    t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+
+  // rotating word
+  var words = $$("#rot span"), wi = 0;
+  if (!E.reduced) setInterval(function(){
+    var cur = words[wi]; wi = (wi + 1) % words.length; var nx = words[wi];
+    cur.classList.remove("on"); cur.classList.add("out");
+    nx.classList.remove("out"); nx.classList.add("on");
+    setTimeout(function(){ cur.classList.remove("out"); }, 800);
+  }, 2400);
+
+  // logo tilt
+  var tilt = $("#tilt"), timg = tilt.querySelector("img");
+  tilt.addEventListener("pointermove", function(e){ var r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; timg.style.transform = "rotateY(" + (x * 24) + "deg) rotateX(" + (-y * 24) + "deg) scale(1.04)"; });
+  tilt.addEventListener("pointerleave", function(){ timg.style.transform = ""; });
+
+  // UK clock
+  var clock = $("#clock");
+  function tick(){ var p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" }).format(new Date()).split(":"); clock.innerHTML = p[0] + "<span>:</span>" + p[1]; }
+  tick(); setInterval(tick, 10000);
+
+  // tyre size decoder
+  var sizes = { w: ["Width", "Tyre width in millimetres, wall to wall. You'll find the full size printed on your tyre's sidewall."], p: ["Profile", "Sidewall height as a percentage of the width. 55 means the wall is 55% as tall as the tyre is wide."], r: ["Construction", "R stands for radial, the construction used by almost every modern car tyre."], d: ["Rim size", "The wheel diameter in inches that the tyre fits. Tell us this and we'll bring the right tyre."] };
+  var sk = $("#sizeK"), sv = $("#sizeV"), sbtn = $$("#sizeCode button"), sIdx = 0, sTimer;
+  function setSize(b){ sbtn.forEach(function(x){ x.classList.toggle("on", x === b); }); sk.textContent = sizes[b.dataset.k][0]; sv.textContent = sizes[b.dataset.k][1]; }
+  sbtn.forEach(function(b, i){ b.addEventListener("mouseenter", function(){ clearInterval(sTimer); setSize(b); }); b.addEventListener("click", function(){ clearInterval(sTimer); setSize(b); }); b.addEventListener("focus", function(){ clearInterval(sTimer); setSize(b); }); });
+  if (!E.reduced) sTimer = setInterval(function(){ sIdx = (sIdx + 1) % 4; setSize(sbtn[sIdx]); }, 3600);
+
+  // nav indicator + scrollspy
+  var ind = $("#ind"), navLinks = $$("#links a");
+  function moveInd(a){ if (!a || !a.offsetWidth) { ind.style.opacity = 0; return; } ind.style.opacity = 1; ind.style.width = a.offsetWidth + "px"; ind.style.transform = "translateX(" + a.offsetLeft + "px)"; }
+  var spy = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; navLinks.forEach(function(a){ var on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) moveInd(a); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
+  ["services","how","why","coverage","book"].forEach(function(id){ spy.observe(document.getElementById(id)); });
+  new IntersectionObserver(function(es){ if (es[0].isIntersecting) { navLinks.forEach(function(a){ a.classList.remove("on"); }); moveInd(null); } }, { rootMargin: "-10% 0px -80% 0px" }).observe($(".hero"));
+
+  // services: filter chips + search with FLIP animation
+  var grid = $("#grid"), filter = "all", query = "";
+  grid.innerHTML = E.services.map(function(s){ return '<article class="tile svc spot" data-cat="' + s.cat + '" data-text="' + E.esc((s.title + " " + s.short + " " + s.long).toLowerCase()) + '"><div class="ico">' + E.icon(s.icon) + '</div><span class="cat">' + E.cats[s.cat] + "</span><h3>" + E.esc(s.title) + "</h3><p>" + E.esc(s.short) + '</p><div class="more"><button type="button" data-book="' + s.id + '">Book ' + E.icon("arrow") + '</button><button type="button" class="info" aria-label="Details for ' + E.esc(s.title) + '" aria-expanded="false">' + E.icon("plus") + '</button></div><div class="back"><p>' + E.esc(s.long) + "</p><ul>" + s.points.map(function(p){ return "<li>" + E.icon("check") + E.esc(p) + "</li>"; }).join("") + '</ul><div class="more"><button type="button" data-book="' + s.id + '">Book ' + E.icon("arrow") + '</button><button type="button" class="info" aria-label="Close details">' + E.icon("close") + "</button></div></div></article>"; }).join("");
+  var cards = $$("#grid .svc");
+  var counts = { all: E.services.length };
+  E.services.forEach(function(s){ counts[s.cat] = (counts[s.cat] || 0) + 1; });
+  $("#chips").innerHTML = '<button class="chip" data-f="all" aria-pressed="true">All<em>' + counts.all + "</em></button>" + Object.keys(E.cats).map(function(c){ return '<button class="chip" data-f="' + c + '" aria-pressed="false">' + E.cats[c] + "<em>" + counts[c] + "</em></button>"; }).join("");
+  function apply(){
+    var first = new Map(); cards.forEach(function(c){ if (c.style.display !== "none") first.set(c, c.getBoundingClientRect()); });
+    var shown = 0;
+    cards.forEach(function(c){ var ok = (filter === "all" || c.dataset.cat === filter) && (!query || c.dataset.text.indexOf(query) > -1); c.style.display = ok ? "" : "none"; if (ok) shown++; });
+    $("#empty").classList.toggle("on", !shown);
+    if (E.reduced) return;
+    cards.forEach(function(c){
+      if (c.style.display === "none") return;
+      var last = c.getBoundingClientRect(), f = first.get(c);
+      if (f) c.animate([{ transform: "translate(" + (f.left - last.left) + "px," + (f.top - last.top) + "px)" }, { transform: "none" }], { duration: 600, easing: "cubic-bezier(.2,.9,.25,1)" });
+      else c.animate([{ opacity: 0, transform: "scale(.85)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "none" }], { duration: 500, easing: "cubic-bezier(.2,.9,.25,1)" });
+    });
+  }
+  $("#chips").addEventListener("click", function(e){ var b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.f; $$(".chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); apply(); });
+  $("#q").addEventListener("input", function(){ query = this.value.trim().toLowerCase(); apply(); });
+  grid.addEventListener("click", function(e){
+    var i = e.target.closest(".info"); if (!i) return;
+    var card = i.closest(".svc"), open = !card.classList.contains("open");
+    card.classList.toggle("open", open);
+    card.querySelector(".more .info").setAttribute("aria-expanded", open);
+  });
+  // card reveal stagger
+  var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { cio.unobserve(e.target); if (!E.reduced) e.target.animate([{ opacity: 0, transform: "translateY(40px) rotateX(18deg)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "none" }], { duration: 800, delay: (cards.indexOf(e.target) % 4) * 90, easing: "cubic-bezier(.2,.9,.25,1)", fill: "backwards" }); } }); }, { threshold: .1 });
+  cards.forEach(function(c){ cio.observe(c); });
+
+  // stepper: auto-advances, pauses on hover, click to jump
+  var stepsEl = $("#steps"), stageIc = $("#stageIc"), cap = $("#stageCap"), stepIcons = ["phone", "van", "wrench", "check"], cur = -1, anim, timer, DUR = 4200;
+  stepsEl.innerHTML = E.steps.map(function(s, i){ return '<button class="step" type="button"><div class="top"><span class="n">' + (i + 1) + "</span><h3>" + s.title + "</h3></div><p>" + s.text + '</p><div class="bar"><i></i></div></button>'; }).join("");
+  var stepBtns = $$(".step");
+  function go(i){
+    cur = i;
+    stepBtns.forEach(function(b, k){ b.classList.toggle("on", k === i); b.setAttribute("aria-current", k === i ? "step" : "false"); b.querySelector(".bar i").style.width = k < i ? "100%" : "0"; });
+    stageIc.innerHTML = E.icon(stepIcons[i], "big"); cap.textContent = "STEP " + (i + 1) + " / 4";
+    if (anim) anim.cancel();
+    clearTimeout(timer);
+    if (E.reduced) return;
+    anim = stepBtns[i].querySelector(".bar i").animate([{ width: "0%" }, { width: "100%" }], { duration: DUR, fill: "forwards" });
+    anim.onfinish = function(){ go((i + 1) % 4); };
+  }
+  stepBtns.forEach(function(b, i){ b.addEventListener("click", function(){ go(i); }); });
+  $(".stepper").addEventListener("mouseenter", function(){ if (anim) anim.pause(); });
+  $(".stepper").addEventListener("mouseleave", function(){ if (anim) anim.play(); });
+  var sio = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { go(0); sio.disconnect(); } }, { threshold: .3 });
+  sio.observe($(".stepper"));
+
+  // why bento
+  $("#whyGrid").innerHTML = E.features.map(function(f, i){ return '<div class="tile spot" data-reveal style="--i:' + i + '"><span class="ico">' + E.icon(f.icon) + "</span><h3>" + f.title + "</h3><p>" + f.text + "</p></div>"; }).join("");
+
+  // brand columns (duplicated for seamless loop)
+  var per = Math.ceil(E.brands.length / 3), colH = "";
+  for (var c = 0; c < 3; c++) { var b = E.brands.slice(c * per, c * per + per).map(function(x){ return "<span>" + x + "</span>"; }).join(""); colH += '<div class="col">' + b + b + "</div>"; }
+  $("#cols").innerHTML = colH;
+
+  // coverage
+  $("#cities").innerHTML = E.cities.map(function(c, i){ return '<span style="--i:' + i + '">' + c + "</span>"; }).join("");
+  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting) { $("#cov").classList.add("in"); o.disconnect(); } }, { threshold: .25 }).observe($("#cov"));
+  $("#pc").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = $("#pcIn").value.trim(), out = $("#pcOut"), box = this;
+    box.classList.remove("bad"); void box.offsetWidth;
+    if (!E.UK_POSTCODE.test(v)) { box.classList.add("bad"); out.className = "pc-out no"; out.textContent = "Please enter a full UK postcode, e.g. M1 1AE."; return; }
+    out.className = "pc-out ok"; out.textContent = "Yes, we cover " + v.toUpperCase().match(/^[A-Z]{1,2}\d[A-Z\d]?/)[0] + ". Book below or call " + E.contact.phone + ".";
+  });
+
+  // booking
+  var sel = $("#bSvc");
+  sel.innerHTML = '<option value="">Not sure yet</option>' + E.services.map(function(s){ return '<option value="' + s.id + '">' + E.esc(s.title) + "</option>"; }).join("");
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("[data-book]"); if (!a) return;
+    sel.value = a.dataset.book;
+    $("#book").scrollIntoView({ behavior: E.reduced ? "auto" : "smooth" });
+    setTimeout(function(){ sel.animate([{ boxShadow: "inset 0 0 0 2px #f4d88c" }, { boxShadow: "inset 0 0 0 1px rgba(255,255,255,.07)" }], { duration: 1600 }); }, 600);
+  });
+  var radios = $$(".seg input"), knob = $("#knob"), when = $("#when"), date = $("#bDate");
+  date.min = new Date().toISOString().slice(0, 10); date.value = date.min;
+  radios.forEach(function(r, i){ r.addEventListener("change", function(){ knob.style.transform = "translateX(" + (i * 100) + "%)"; when.classList.toggle("on", i === 2); }); });
+  var form = $("#bookForm"), done = $("#done");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!E.validate(form)) return;
+    var data = {}; new FormData(form).forEach(function(v, k){ data[k] = v; });
+    data.Service = sel.value ? sel.options[sel.selectedIndex].text : "Not sure yet";
+    if (data.When !== "Book ahead") { delete data.Date; delete data.Time; }
+    $("#sendWa").href = E.submitLead(data);
+    form.style.display = "none"; done.classList.add("on");
+  });
+  $("#again").addEventListener("click", function(){ done.classList.remove("on"); form.style.display = ""; });
+
+  E.wireContacts(); E.reveal(); setTimeout(function(){ E.cookieBanner($("#cookie")); }, 2200);
+})();
+</script>
+</body>
+</html>

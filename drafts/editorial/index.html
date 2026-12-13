@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EliteCross — Mobile Tyre Fitting, Wherever You Are</title>
+<meta name="description" content="EliteCross brings tyre fitting, puncture repair and wheel balancing to your home, workplace or roadside. Open 24 hours, across the UK.">
+<link rel="icon" href="../shared/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ede2;--paper2:#e9e0cf;--ink:#15130f;--ink2:#2a2620;--mut:#6d665a;--line:rgba(21,19,15,.16);
+  --gold:#a97f24;--gold-soft:#d8b665;--gold-grad:linear-gradient(120deg,#e9cd84,#c59a3c 50%,#8f6a1c);
+  --serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);--max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--paper);color:var(--ink);font:500 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 40px}
+.ic{width:22px;height:22px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.serif{font-family:var(--serif)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:.98}
+h2{font-size:clamp(46px,6.4vw,104px)}
+h2 i,h1 i{font-style:italic;font-weight:300;color:var(--gold)}
+.ulink{position:relative;display:inline-flex;align-items:center;gap:10px;font-weight:700;padding-bottom:6px}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform-origin:right;transition:transform .6s var(--ease)}
+.ulink:hover::after{transform:scaleX(0)}
+.ulink svg{width:18px;height:18px;transition:transform .5s var(--ease)}
+.ulink:hover svg{transform:translateX(6px)}
+.pill{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border-radius:999px;font-weight:700;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.pill::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.pill:hover::before{transform:none}
+.pill-ink{background:var(--ink);color:var(--paper)}
+.pill-ink::before{background:var(--gold)}
+.pill-line{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill-line::before{background:var(--ink)}
+.pill-line:hover{color:var(--paper)}
+.pill svg{width:20px;height:20px}
+
+/* loader curtain */
+.curtain{position:fixed;inset:0;z-index:300;background:var(--ink);display:grid;place-items:center;transition:transform 1s var(--ease) .1s}
+.curtain img{width:120px;height:120px;animation:curtainLogo 1.1s var(--ease) both}
+.curtain span{position:absolute;bottom:40px;left:40px;color:var(--paper2);font:300 italic 22px var(--serif)}
+@keyframes curtainLogo{from{opacity:0;transform:scale(.7) rotate(-30deg)}to{opacity:1;transform:none}}
+.loaded .curtain{transform:translateY(-100%)}
+
+/* custom cursor */
+.cursor{position:fixed;top:0;left:0;z-index:250;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);pointer-events:none;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s;display:none;mix-blend-mode:difference;background:#fff}
+.cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media(pointer:fine){.cursor{display:block}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;transition:transform .5s var(--ease),background .4s}
+.hdr .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px}
+.hdr.scrolled{background:rgba(243,237,226,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.hdr.hide{transform:translateY(-100%)}
+.menu-btn{justify-self:start;display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.menu-btn i{display:grid;gap:5px;width:26px}
+.menu-btn i b{height:1.5px;background:var(--ink);transition:transform .5s var(--ease)}
+.menu-btn i b:last-child{width:60%}
+.menu-btn:hover i b:last-child{transform:scaleX(1.66);transform-origin:left}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:56px;height:56px}
+.logo span{font:400 26px/1 var(--serif);letter-spacing:-.02em}
+.logo span i{font-style:italic;color:var(--gold)}
+.hdr-call{justify-self:end;display:flex;align-items:center;gap:14px;font-weight:700}
+.hdr-call small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.hdr-call .dot{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.hdr-call:hover .dot{transform:rotate(-20deg) scale(1.08)}
+.hdr-call .dot svg{width:18px;height:18px}
+
+.overlay{position:fixed;inset:0;z-index:150;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1.3fr 1fr;clip-path:circle(0% at 60px 44px);transition:clip-path .9s var(--ease);visibility:hidden}
+.menu-open .overlay{clip-path:circle(150% at 60px 44px);visibility:visible}
+.overlay nav{padding:130px 60px 60px;display:flex;flex-direction:column;justify-content:center}
+.overlay nav a{display:flex;align-items:baseline;gap:20px;font:300 clamp(44px,6vw,92px)/1.08 var(--serif);letter-spacing:-.03em;overflow:hidden}
+.overlay nav a span{display:inline-block;transform:translateY(110%);transition:transform .8s var(--ease),color .3s}
+.overlay nav a small{font:600 13px var(--sans);color:var(--gold-soft);letter-spacing:.2em}
+.overlay nav a:hover span{color:var(--gold-soft);font-style:italic}
+.menu-open .overlay nav a span{transform:none}
+.overlay nav a:nth-child(2) span{transition-delay:.06s}.overlay nav a:nth-child(3) span{transition-delay:.12s}.overlay nav a:nth-child(4) span{transition-delay:.18s}.overlay nav a:nth-child(5) span{transition-delay:.24s}.overlay nav a:nth-child(6) span{transition-delay:.3s}
+.overlay aside{border-left:1px solid rgba(243,237,226,.14);padding:130px 60px 60px;display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
+.overlay aside a{font:400 32px var(--serif)}
+.overlay .close{position:absolute;top:24px;left:40px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,237,226,.3);background:none;color:var(--paper);cursor:pointer;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.overlay .close:hover{transform:rotate(90deg)}
+
+/* hero */
+.hero{padding:150px 0 0;position:relative}
+.meta{display:flex;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.rule-draw{transform-origin:left;animation:ruleIn 1.4s var(--ease) 1s both}
+@keyframes ruleIn{from{transform:scaleX(0)}}
+.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:end;padding:40px 0 60px}
+.hero h1{font-size:clamp(64px,11vw,188px);font-weight:300}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l > span{display:inline-block;transform:translateY(108%);transition:transform 1.3s var(--ease)}
+.loaded .hero h1 .l > span{transform:none}
+.hero h1 .l:nth-child(2)>span{transition-delay:.1s}.hero h1 .l:nth-child(3)>span{transition-delay:.2s}
+.hero h1 .indent{padding-left:12vw}
+.badge{position:relative;width:260px;height:260px;justify-self:end;display:grid;place-items:center;opacity:0;transform:scale(.8);transition:opacity 1s .6s,transform 1.2s var(--ease) .6s}
+.loaded .badge{opacity:1;transform:none}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.badge:hover svg.ring{animation-duration:6s}
+.badge text{font:600 14.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;fill:var(--ink)}
+.badge img{width:130px;height:130px;transition:transform .8s var(--ease)}
+.badge:hover img{transform:scale(1.08) rotate(8deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-foot{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:34px 0 90px;border-top:1px solid var(--line);align-items:center}
+.hero-foot p{font:300 clamp(20px,1.8vw,26px)/1.45 var(--serif);max-width:560px}
+.hero-foot .ctas{display:flex;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:28px 0;transform:rotate(-1.5deg) scale(1.02);margin:0 0 40px}
+.marquee .track{display:flex;width:max-content;animation:mq 36s linear infinite}
+.marquee span{font:300 clamp(38px,5vw,72px)/1 var(--serif);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span:nth-child(even){font-style:italic;color:var(--gold-soft)}
+.marquee span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--gold-soft)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+[data-reveal].in{opacity:1;transform:none}
+[data-reveal="mask"]{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease)}
+[data-reveal="mask"].in{clip-path:inset(0)}
+
+.sec{padding:140px 0}
+.sec-top{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:80px}
+.sec-top .kicker{padding-top:16px}
+.sec-top p{max-width:520px;margin-top:26px;color:var(--mut);font-size:18px}
+
+/* index */
+.index-group{display:grid;grid-template-columns:200px 1fr;gap:40px;border-top:1px solid var(--ink);padding-top:18px;margin-top:56px}
+.index-group:first-of-type{margin-top:0}
+.index-group h3{font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;padding-top:22px}
+.row{border-bottom:1px solid var(--line)}
+.row-btn{width:100%;display:grid;grid-template-columns:60px 1fr auto 44px;align-items:center;gap:20px;padding:24px 0;background:none;border:0;text-align:left;cursor:pointer;transition:padding .5s var(--ease)}
+.row-btn .no{font:400 italic 18px var(--serif);color:var(--mut);transition:color .3s}
+.row-btn .tt{font:400 clamp(26px,2.6vw,40px)/1.1 var(--serif);letter-spacing:-.02em;transition:font-style .3s}
+.row-btn .sh{color:var(--mut);font-size:15px;text-align:right;max-width:300px}
+.row-btn .pm{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .6s var(--ease),background .3s,color .3s}
+.row-btn .pm svg{width:18px;height:18px}
+.row-btn:hover{padding-left:16px}
+.row-btn:hover .no{color:var(--gold)}
+.row-btn:hover .tt{font-style:italic}
+.row-btn[aria-expanded="true"] .pm{transform:rotate(135deg);background:var(--ink);color:var(--paper)}
+.row-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.row-btn[aria-expanded="true"]+.row-body{grid-template-rows:1fr}
+.row-body>div{overflow:hidden}
+.row-inner{display:grid;grid-template-columns:60px 1fr 1fr;gap:20px;padding:0 0 34px}
+.row-inner p{grid-column:2;font:300 22px/1.45 var(--serif);max-width:520px}
+.row-inner .side{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.row-inner ul{list-style:none;display:grid;gap:8px}
+.row-inner li{display:flex;gap:10px;align-items:center}
+.row-inner li svg{width:18px;height:18px;color:var(--gold)}
+.peek{position:fixed;top:0;left:0;z-index:90;width:150px;height:150px;border-radius:50%;background:var(--ink);color:var(--gold-soft);display:grid;place-items:center;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--ease)}
+.peek.on{transform:translate(-50%,-50%) scale(1)}
+.peek svg{width:54px;height:54px;transition:transform .4s var(--ease)}
+@media(pointer:coarse){.peek{display:none}}
+
+/* process stack (dark) */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .kicker,.dark .sec-top p{color:#a39b8c}
+.stack{position:relative}
+.card{position:sticky;top:calc(120px + var(--n)*22px);min-height:440px;margin-bottom:60px;border-radius:28px;background:#1e1b17;box-shadow:0 -1px 0 rgba(255,255,255,.08) inset,0 30px 70px rgba(0,0,0,.4);display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.card:nth-child(2){background:#26221c}.card:nth-child(3){background:#2e2921}.card:nth-child(4){background:var(--gold-grad);color:var(--ink)}
+.card .num{padding:50px;font:300 italic clamp(120px,16vw,240px)/.8 var(--serif);color:var(--gold-soft);display:flex;align-items:flex-end}
+.card:nth-child(4) .num{color:var(--ink)}
+.card .body{padding:56px 56px 56px 0;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.card h3{font-size:clamp(40px,4vw,64px)}
+.card p{font-size:19px;color:#b8b0a1;max-width:440px}
+.card:nth-child(4) p{color:var(--ink2)}
+
+/* why */
+.quote-big{font:300 clamp(40px,5.6vw,92px)/1.05 var(--serif);letter-spacing:-.03em;max-width:1150px}
+.quote-big .w{opacity:.14;transition:opacity .4s}
+.quote-big .w.lit{opacity:1}
+.quote-big .w.g{font-style:italic;color:var(--gold)}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);margin-top:100px;border-top:1px solid var(--ink)}
+.feat article{padding:34px 28px 40px 0;border-bottom:1px solid var(--line);position:relative}
+.feat article+article{padding-left:28px;border-left:1px solid var(--line)}
+.feat article:nth-child(5){padding-left:0;border-left:0}
+.feat .ic{width:30px;height:30px;color:var(--gold);margin-bottom:28px;transition:transform .6s var(--ease)}
+.feat article:hover .ic{transform:translateY(-6px) rotate(-8deg)}
+.feat h3{font-size:30px;margin-bottom:8px}
+.feat p{color:var(--mut)}
+
+/* brands */
+.bwall{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.bwall span{display:grid;place-items:center;height:120px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:400 clamp(20px,2vw,30px) var(--serif);letter-spacing:-.01em;position:relative;overflow:hidden;transition:color .4s}
+.bwall span::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.bwall span{isolation:isolate}
+.bwall span:hover{color:var(--gold-soft);font-style:italic}
+.bwall span:hover::before{transform:none}
+
+/* areas */
+.areas{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.search{position:relative;margin-top:40px}
+.search input{width:100%;height:70px;border:0;border-bottom:1.5px solid var(--ink);background:none;font:300 30px var(--serif);outline:0;padding-right:50px}
+.search input::placeholder{color:#a39a8a;font-style:italic}
+.search svg{position:absolute;right:6px;top:22px;width:26px;height:26px}
+.areas-note{margin-top:18px;color:var(--mut);min-height:52px}
+.city-list{columns:3;column-gap:30px;list-style:none}
+.city-list li{break-inside:avoid;display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font:400 22px var(--serif);transition:opacity .4s,transform .4s var(--ease)}
+.city-list li small{font:600 11px var(--sans);letter-spacing:.2em;color:var(--gold);align-self:center}
+.city-list li.off{opacity:.15;transform:translateX(8px)}
+
+/* faq */
+.faq{max-width:920px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:28px 0;font:400 clamp(22px,2.2vw,32px)/1.2 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:0 0 40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .6s var(--ease)}
+.faq summary span svg{width:16px;height:16px}
+.faq details[open] summary span{transform:rotate(135deg)}
+.faq .ans{overflow:hidden;color:var(--mut);font-size:18px;max-width:700px}
+.faq .ans p{padding:0 0 28px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.book-aside{position:sticky;top:120px}
+.book-aside .big-tel{display:block;font:300 clamp(40px,4.6vw,72px)/1 var(--serif);margin:30px 0 10px;transition:color .3s}
+.book-aside .big-tel:hover{color:var(--gold);font-style:italic}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:30px 26px}
+.fld{position:relative;display:flex;flex-direction:column}
+.fld.full{grid-column:1/-1}
+.fld input,.fld select,.fld textarea{border:0;border-bottom:1.5px solid var(--line);background:none;padding:26px 0 10px;font-size:18px;outline:0;border-radius:0;transition:border-color .3s;appearance:none;-webkit-appearance:none}
+.fld textarea{resize:vertical;min-height:110px}
+.fld label{position:absolute;left:0;top:26px;color:var(--mut);pointer-events:none;transition:transform .4s var(--ease),font-size .4s var(--ease),color .3s;transform-origin:left}
+.fld input:focus~label,.fld input:not(:placeholder-shown)~label,.fld textarea:focus~label,.fld textarea:not(:placeholder-shown)~label,.fld select~label{transform:translateY(-24px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.fld:focus-within::after{transform:none}
+.fld .err{display:none;font-size:13px;color:#b23a26;margin-top:6px}
+.fld.bad .err{display:block}
+.fld.bad input,.fld.bad select{border-color:#b23a26}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 14px) 32px,calc(100% - 9px) 32px;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.form .pill{grid-column:1/-1;justify-self:start}
+.sent{display:none;padding:40px;border-radius:28px;background:var(--ink);color:var(--paper)}
+.sent.on{display:block;animation:sentIn .8s var(--ease)}
+@keyframes sentIn{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.sent h3{font-size:56px;margin-bottom:12px}
+.sent h3 i{color:var(--gold-soft)}
+.sent p{color:#b8b0a1;margin-bottom:26px}
+.sent .pill-ink{background:var(--paper);color:var(--ink)}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:100px 0 0;overflow:hidden}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:70px}
+footer h4{font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#a39b8c;margin-bottom:22px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer li a{position:relative}
+footer li a:hover{color:var(--gold-soft)}
+footer .lead{font:300 32px/1.2 var(--serif);max-width:360px}
+footer .lead i{color:var(--gold-soft)}
+.wordmark{display:flex;justify-content:space-between;font:300 clamp(80px,17.5vw,300px)/.78 var(--serif);letter-spacing:-.05em;padding-top:10px;border-top:1px solid rgba(243,237,226,.14)}
+.wordmark span{display:inline-block;transform:translateY(100%);transition:transform 1.2s var(--ease);transition-delay:calc(var(--i)*50ms)}
+.wordmark.in span{transform:none}
+.wordmark span:nth-child(n+6){font-style:italic;color:var(--gold-soft)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 110px;color:#a39b8c;font-size:14px}
+
+.dock{position:fixed;left:14px;right:14px;bottom:14px;z-index:80;display:none;gap:8px;padding:8px;border-radius:999px;background:var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.dock a{flex:1;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
+.dock a:first-child{background:var(--gold-grad);color:var(--ink)}
+.dock a:last-child{color:var(--paper)}
+.dock svg{width:18px;height:18px}
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:120;background:var(--paper2);border-top:1px solid var(--ink);transform:translateY(100%);transition:transform .8s var(--ease)}
+.cookie.show{transform:none}
+.cookie .wrap{display:flex;align-items:center;gap:30px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.cookie p{flex:1;min-width:260px;font-size:15px}
+.cookie p b{font-family:var(--serif);font-weight:400;font-size:20px;font-style:italic}
+.cookie .pill{height:48px;padding:0 22px}
+
+@media(max-width:1000px){
+  .wrap{padding:0 24px}
+  .hero-grid{grid-template-columns:1fr}.badge{justify-self:start;width:200px;height:200px}.badge img{width:100px;height:100px}
+  .hero-foot,.areas,.book{grid-template-columns:1fr}.hero-foot .ctas{justify-content:flex-start}
+  .sec-top,.index-group{grid-template-columns:1fr;gap:16px}
+  .row-btn{grid-template-columns:40px 1fr 40px}.row-btn .sh{display:none}
+  .row-inner{grid-template-columns:1fr}.row-inner p{grid-column:auto}
+  .card{grid-template-columns:1fr;min-height:0}.card .num{padding:36px 36px 0}.card .body{padding:20px 36px 40px}
+  .feat{grid-template-columns:1fr 1fr}.feat article:nth-child(odd){padding-left:0;border-left:0}.feat article:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+  .bwall{grid-template-columns:repeat(3,1fr)}
+  .city-list{columns:2}
+  .fcols{grid-template-columns:1fr 1fr}
+  .overlay{grid-template-columns:1fr}.overlay aside{display:none}.overlay nav{padding:110px 30px 40px}
+  .hdr-call span{display:none}
+  .book-aside{position:static}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .sec{padding:90px 0}
+  .hero{padding-top:120px}
+  .hero h1 .indent{padding-left:0}
+  .meta span:last-child{display:none}
+  .logo span{display:none}
+  .feat{grid-template-columns:1fr}.feat article,.feat article:nth-child(even){padding-left:0;border-left:0}
+  .bwall{grid-template-columns:repeat(2,1fr)}.bwall span{height:90px}
+  .city-list{columns:1}
+  .form{grid-template-columns:1fr}
+  .fcols{grid-template-columns:1fr}
+  .dock{display:flex}
+  .cookie{bottom:78px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none;clip-path:none}
+  .curtain{display:none}
+}
+</style>
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><img src="../shared/elitecross-logo.png" alt=""><span>EliteCross — mobile tyre fitting</span></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay"><i><b></b><b></b></i>Menu</button>
+    <a href="#top" class="logo" aria-label="EliteCross home"><img src="../shared/elitecross-logo.png" alt="EliteCross Mobile Tyre Fitting logo" width="56" height="56"><span>Elite<i>Cross</i></span></a>
+    <a class="hdr-call" data-tel href="#"><span><small>Open 24/7</small><b data-phone></b></span><span class="dot" data-icon="phone"></span></a>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="close" id="closeBtn" aria-label="Close menu" data-icon="close"></button>
+  <nav>
+    <a href="#services"><small>01</small><span>Services</span></a>
+    <a href="#process"><small>02</small><span>How it works</span></a>
+    <a href="#why"><small>03</small><span>Why EliteCross</span></a>
+    <a href="#areas"><small>04</small><span>Areas we cover</span></a>
+    <a href="#faq"><small>05</small><span>Questions</span></a>
+    <a href="#book"><small>06</small><span>Book a fitter</span></a>
+  </nav>
+  <aside>
+    <span class="kicker" style="color:#a39b8c">Day or night</span>
+    <a data-tel href="#" data-phone></a>
+    <a data-wa href="#">WhatsApp us</a>
+    <a data-email href="#"></a>
+  </aside>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="meta kicker"><span>No. 01 — Mobile tyre fitting</span><span>Open 24 hours · UK-wide</span><span>Home · Work · Roadside</span></div>
+    <div class="hero-grid">
+      <h1><span class="l"><span>Tyres fitted</span></span><span class="l indent"><span><i>wherever</i></span></span><span class="l"><span>life stops.</span></span></h1>
+      <a class="badge" data-tel href="#" aria-label="Call EliteCross 24/7">
+        <svg class="ring" viewBox="0 0 260 260" aria-hidden="true"><defs><path id="circ" d="M130 130 m-108 0 a108 108 0 1 1 216 0 a108 108 0 1 1 -216 0"/></defs><text><textPath href="#circ">Call 24/7 · Mobile tyre fitting · Call 24/7 · Mobile tyre fitting ·</textPath></text></svg>
+        <img src="../shared/elitecross-logo.png" alt="">
+      </a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="rule-draw" style="height:1px;background:var(--line)"></div>
+    <div class="hero-foot" style="border-top:0">
+      <p>Puncture on the drive, a blowout on the motorway, bald tyres before an MOT. We bring the tyre, the tools and a trained technician to you.</p>
+      <div class="ctas">
+        <a class="pill pill-ink" data-tel href="#"><span data-icon="phone"></span>Call <span data-phone></span></a>
+        <a class="pill pill-line" data-wa href="#"><span data-wa-ic></span>WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="kicker">The index</span>
+      <div><h2 data-reveal>Every tyre service, <i>delivered.</i></h2><p data-reveal style="--i:1">Sixteen services, all carried out on location. Open any entry for the details.</p></div>
+    </div>
+    <div id="index"></div>
+  </div>
+</section>
+
+<section class="sec dark" id="process">
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="kicker">How it works</span>
+      <div><h2 data-reveal>Four steps. <i>No garage.</i></h2><p data-reveal style="--i:1">Skip the tow truck and the waiting room. Here's how a call becomes a fitted tyre.</p></div>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <span class="kicker" style="display:block;margin-bottom:40px">Why EliteCross</span>
+    <p class="quote-big" id="quoteBig">No garage. No queue. No surprises. Just a trained technician, a fully stocked van and your car back on the road.</p>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-label="Tyre brands">
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="kicker">Brands we fit</span>
+      <div><h2 data-reveal>Premium to <i>budget,</i><br>fitted on location.</h2></div>
+    </div>
+    <div class="bwall" id="bwall" data-reveal></div>
+  </div>
+</section>
+
+<section class="sec dark" id="areas">
+  <div class="wrap areas">
+    <div>
+      <span class="kicker">Areas we cover</span>
+      <h2 data-reveal style="margin-top:24px">Across the <i>whole</i> UK.</h2>
+      <div class="search"><input id="citySearch" type="search" placeholder="Search your town…" aria-label="Search your town" style="color:var(--paper);border-color:rgba(243,237,226,.4)"><span data-icon="pin"></span></div>
+      <p class="areas-note" id="areaNote" aria-live="polite" style="color:#a39b8c">Our technicians travel to towns, cities and motorways nationwide.</p>
+    </div>
+    <ul class="city-list" id="cityList" style="--line:rgba(243,237,226,.14)"></ul>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="kicker">Questions</span>
+      <div><h2 data-reveal>Good to <i>know.</i></h2></div>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="sec" id="book" style="padding-top:40px">
+  <div class="wrap book">
+    <div class="book-aside">
+      <span class="kicker">Book a fitter</span>
+      <h2 data-reveal style="margin-top:24px">Tell us <i>where.</i></h2>
+      <a class="big-tel" data-tel href="#" data-phone></a>
+      <p style="color:var(--mut)">Urgent? Call now. Otherwise send the form and your enquiry opens in WhatsApp, ready to send to our team.</p>
+    </div>
+    <div>
+      <form class="form" id="bookForm" novalidate>
+        <div class="fld" data-field><input id="bName" name="Name" placeholder=" " autocomplete="name" data-rule="required"><label for="bName">Your name</label><span class="err">Please add your name.</span></div>
+        <div class="fld" data-field><input id="bPhone" name="Phone" type="tel" placeholder=" " autocomplete="tel" data-rule="required|phone"><label for="bPhone">Phone number</label><span class="err">Enter a valid UK phone number.</span></div>
+        <div class="fld" data-field><input id="bPost" name="Postcode" placeholder=" " autocomplete="postal-code" data-rule="required|postcode"><label for="bPost">Postcode</label><span class="err">Enter a full UK postcode.</span></div>
+        <div class="fld" data-field><select id="bSvc" name="Service"></select><label for="bSvc">Service</label></div>
+        <div class="fld full" data-field><textarea id="bMsg" name="Details" placeholder=" "></textarea><label for="bMsg">Tyre size, vehicle or anything else</label></div>
+        <button class="pill pill-ink" type="submit">Send enquiry <span data-icon="arrow"></span></button>
+      </form>
+      <div class="sent" id="sent" aria-live="polite">
+        <h3>Almost <i>there.</i></h3>
+        <p>Your enquiry is written and ready. Tap below to send it to our team on WhatsApp, and a technician will reply with a price and arrival time.</p>
+        <a class="pill pill-ink" id="sendWa" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><p class="lead">Tyre trouble, <i>handled</i> where you are.</p></div>
+      <div><h4>Services</h4><ul id="fSvc"></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#process">How it works</a></li><li><a href="#why">Why EliteCross</a></li><li><a href="#areas">Areas we cover</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a data-tel href="#" data-phone></a></li><li><a data-wa href="#">WhatsApp</a></li><li><a data-email href="#"></a></li><li>Open 24/7</li></ul></div>
+    </div>
+    <div class="wordmark" id="wordmark" aria-label="EliteCross"></div>
+    <div class="legal"><span>&copy; <span data-year></span> EliteCross Mobile Tyre Fitting</span><span><a href="#">Privacy</a> · <a href="#">Cookies</a> · <a href="#">Terms</a></span></div>
+  </div>
+</footer>
+
+<div class="dock"><a data-tel href="#"><span data-icon="phone"></span>Call 24/7</a><a data-wa href="#">WhatsApp</a></div>
+<div class="cookie" id="cookie" hidden role="dialog" aria-label="Cookie consent">
+  <div class="wrap"><p><b>A note on cookies.</b> We use essential cookies to run this site and, with your permission, analytics cookies to improve it.</p><button class="pill pill-ink" data-consent="all">Accept</button><button class="pill pill-line" data-consent="essential">Essential only</button></div>
+</div>
+
+<script src="../shared/data.js"></script>
+<script>
+(function(){
+  var E = EC, $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+  document.querySelectorAll("[data-icon]").forEach(function(el){ el.innerHTML = E.icon(el.dataset.icon); });
+  document.querySelectorAll("[data-wa-ic]").forEach(function(el){ el.outerHTML = E.WA; });
+
+  // curtain
+  function done(){ document.body.classList.add("loaded"); }
+  if (E.reduced) done(); else addEventListener("load", function(){ setTimeout(done, 650); });
+  setTimeout(done, 2500);
+
+  // header hide on scroll down, show on scroll up
+  var hdr = $("#hdr"), lastY = 0;
+  addEventListener("scroll", function(){
+    var y = scrollY;
+    hdr.classList.toggle("scrolled", y > 30);
+    hdr.classList.toggle("hide", y > 400 && y > lastY && !document.body.classList.contains("menu-open"));
+    lastY = y;
+  }, { passive: true });
+
+  // overlay menu
+  var menuBtn = $("#menuBtn");
+  function menu(open){ document.body.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : ""; if (open) $("#closeBtn").focus(); }
+  menuBtn.addEventListener("click", function(){ menu(true); });
+  $("#closeBtn").addEventListener("click", function(){ menu(false); menuBtn.focus(); });
+  $$("#overlay a").forEach(function(a){ a.addEventListener("click", function(){ menu(false); }); });
+  addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("menu-open")) menu(false); });
+
+  // cursor
+  var cur = $("#cursor"), peek = $("#peek"), mx = 0, my = 0, cx = 0, cy = 0, px = 0, py = 0;
+  addEventListener("mousemove", function(e){ mx = e.clientX; my = e.clientY; });
+  document.addEventListener("mouseover", function(e){ cur.classList.toggle("big", !!e.target.closest("a,button,summary,.badge")); });
+  (function follow(){
+    cx += (mx - cx) * .25; cy += (my - cy) * .25; px += (mx - px) * .12; py += (my - py) * .12;
+    cur.style.transform = "translate(" + cx + "px," + cy + "px)";
+    peek.style.left = px + "px"; peek.style.top = py + "px";
+    requestAnimationFrame(follow);
+  })();
+
+  // marquee
+  var words = ["Puncture repair","New tyres","Wheel balancing","Locking nuts","EV tyres","Run-flats","Van & fleet","Emergency call-out"];
+  var mqh = words.map(function(w){ return "<span>" + w + "</span>"; }).join("");
+  $("#mq").innerHTML = mqh + mqh;
+
+  // services index (accordion) + hover peek icon
+  var idx = $("#index"), n = 0, html = "";
+  Object.keys(E.cats).forEach(function(c){
+    html += '<div class="index-group"><h3>' + E.cats[c] + "</h3><div>";
+    E.services.forEach(function(s){
+      if (s.cat !== c) return; n++;
+      html += '<div class="row" data-reveal style="--i:' + (n % 5) + '"><button class="row-btn" aria-expanded="false" aria-controls="r-' + s.id + '" data-icon-name="' + s.icon + '"><span class="no">' + String(n).padStart(2, "0") + '</span><span class="tt">' + E.esc(s.title) + '</span><span class="sh">' + E.esc(s.short) + '</span><span class="pm">' + E.icon("plus") + '</span></button><div class="row-body" id="r-' + s.id + '"><div><div class="row-inner"><p>' + E.esc(s.long) + '</p><div class="side"><ul>' + s.points.map(function(p){ return "<li>" + E.icon("check") + E.esc(p) + "</li>"; }).join("") + '</ul><a class="ulink" href="#book" data-book="' + s.id + '">Book this service ' + E.icon("arrow") + "</a></div></div></div></div></div>";
+    });
+    html += "</div></div>";
+  });
+  idx.innerHTML = html;
+  idx.addEventListener("click", function(e){
+    var b = e.target.closest(".row-btn"); if (!b) return;
+    var open = b.getAttribute("aria-expanded") !== "true";
+    $$(".row-btn[aria-expanded='true']").forEach(function(o){ o.setAttribute("aria-expanded", "false"); });
+    b.setAttribute("aria-expanded", open);
+  });
+  idx.addEventListener("mouseover", function(e){
+    var b = e.target.closest(".row-btn");
+    if (b) { peek.innerHTML = E.icon(b.dataset.iconName); peek.classList.add("on"); }
+  });
+  idx.addEventListener("mouseleave", function(){ peek.classList.remove("on"); });
+  idx.addEventListener("mouseout", function(e){ if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".row-btn")) peek.classList.remove("on"); });
+
+  // process stack: earlier cards shrink as the next one slides over them
+  var roman = ["I","II","III","IV"];
+  $("#stack").innerHTML = E.steps.map(function(s, i){ return '<article class="card" style="--n:' + i + '"><div class="num">' + roman[i] + '</div><div class="body"><span class="kicker">Step ' + (i + 1) + " of 4</span><h3>" + s.title + "</h3><p>" + s.text + "</p></div></article>"; }).join("");
+  var cards = $$(".card");
+  function stack(){
+    if (innerWidth <= 1000) { cards.forEach(function(c){ c.style.transform = ""; c.style.filter = ""; }); return; }
+    cards.forEach(function(c, i){
+      var nx = cards[i + 1]; if (!nx) return;
+      var top = 120 + i * 22, r = nx.getBoundingClientRect().top;
+      var p = Math.max(0, Math.min(1, (innerHeight - r) / (innerHeight - top - 22)));
+      c.style.transform = "scale(" + (1 - p * .06).toFixed(4) + ")";
+      c.style.filter = "brightness(" + (1 - p * .35).toFixed(3) + ")";
+    });
+  }
+
+  // scroll-lit quote
+  var q = $("#quoteBig"), gold = { "garage.":1, "queue.":1, "surprises.":1 };
+  q.innerHTML = q.textContent.trim().split(/\s+/).map(function(w){ return '<span class="w' + (gold[w] ? " g" : "") + '">' + w + "</span> "; }).join("");
+  var qw = q.querySelectorAll(".w");
+  function lit(){
+    var r = q.getBoundingClientRect(), p = (innerHeight * .85 - r.top) / (r.height + innerHeight * .35);
+    var k = E.reduced ? qw.length : Math.round(Math.max(0, Math.min(1, p)) * qw.length);
+    qw.forEach(function(w, i){ w.classList.toggle("lit", i < k); });
+  }
+
+  addEventListener("scroll", function(){ stack(); lit(); }, { passive: true });
+  addEventListener("resize", stack); stack(); lit();
+
+  // features
+  $("#feat").innerHTML = E.features.map(function(f, i){ return '<article data-reveal style="--i:' + (i % 4) + '">' + E.icon(f.icon) + "<h3>" + f.title + "</h3><p>" + f.text + "</p></article>"; }).join("");
+
+  // brands wall
+  $("#bwall").innerHTML = E.brands.map(function(b){ return "<span>" + b + "</span>"; }).join("");
+
+  // areas search
+  var list = $("#cityList"), note = $("#areaNote");
+  list.innerHTML = E.cities.map(function(c){ return '<li data-c="' + c.toLowerCase() + '">' + c + "<small>COVERED</small></li>"; }).join("");
+  var lis = $$("#cityList li");
+  $("#citySearch").addEventListener("input", function(){
+    var v = this.value.trim().toLowerCase(), hits = 0;
+    lis.forEach(function(li){ var on = !v || li.dataset.c.indexOf(v) > -1; li.classList.toggle("off", !on); if (on) hits++; });
+    note.textContent = !v ? "Our technicians travel to towns, cities and motorways nationwide." : hits ? "Yes, we cover " + this.value.trim() + ". Call " + E.contact.phone + " for an arrival time." : "Not listed, but we travel UK-wide. Call " + E.contact.phone + " and we'll confirm.";
+  });
+
+  // faq
+  var faqs = [
+    ["Do you really come to me?", "Yes. We fit tyres on your driveway, in your workplace car park or at the roadside. You don't need to visit a garage."],
+    ["Are you open at night and at weekends?", "We're available 24 hours a day, 7 days a week, including bank holidays. Call any time."],
+    ["What if my tyre can't be repaired?", "We inspect it first. If a puncture isn't safe to repair, we replace the tyre on the spot."],
+    ["I've lost my locking wheel nut key. Can you help?", "Yes. We carry specialist tools to remove locking wheel nuts so your tyre can be changed."],
+    ["Do you fit tyres on electric vehicles and vans?", "We fit EV and Tesla tyres, SUV and 4x4 tyres, and van and light commercial tyres."],
+    ["Which tyre brands can you supply?", "Budget, mid-range and premium brands including Michelin, Pirelli, Continental, Goodyear, Bridgestone and more, subject to availability."],
+  ];
+  $("#faqList").innerHTML = faqs.map(function(f, i){ return '<details data-reveal style="--i:' + i + '"><summary>' + f[0] + "<span>" + E.icon("plus") + '</span></summary><div class="ans"><p>' + f[1] + "</p></div></details>"; }).join("");
+  $$("#faqList details").forEach(function(d){
+    var s = d.querySelector("summary"), a = d.querySelector(".ans");
+    s.addEventListener("click", function(e){
+      if (E.reduced) return;
+      e.preventDefault();
+      if (d.open) { a.animate([{ height: a.offsetHeight + "px" }, { height: 0 }], { duration: 450, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = function(){ d.open = false; }; }
+      else { d.open = true; a.animate([{ height: 0, opacity: 0 }, { height: a.offsetHeight + "px", opacity: 1 }], { duration: 550, easing: "cubic-bezier(.22,1,.36,1)" }); }
+    });
+  });
+
+  // booking form
+  var sel = $("#bSvc");
+  sel.innerHTML = '<option value="">Not sure yet</option>' + E.services.map(function(s){ return '<option value="' + s.id + '">' + E.esc(s.title) + "</option>"; }).join("");
+  document.addEventListener("click", function(e){ var a = e.target.closest("[data-book]"); if (a) sel.value = a.dataset.book; });
+  $("#bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!E.validate(this)) return;
+    var data = {}; new FormData(this).forEach(function(v, k){ data[k] = v; });
+    data.Service = sel.value ? sel.options[sel.selectedIndex].text : "Not sure yet";
+    $("#sendWa").href = E.submitLead(data);
+    this.style.display = "none"; $("#sent").classList.add("on");
+  });
+
+  // footer
+  $("#fSvc").innerHTML = E.services.slice(0, 6).map(function(s){ return '<li><a href="#services">' + s.title + "</a></li>"; }).join("");
+  var wm = $("#wordmark");
+  wm.innerHTML = "EliteCross".split("").map(function(ch, i){ return '<span style="--i:' + i + '">' + ch + "</span>"; }).join("");
+  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting) { wm.classList.add("in"); o.disconnect(); } }).observe(wm);
+
+  E.wireContacts(); E.reveal(); setTimeout(function(){ E.cookieBanner($("#cookie")); }, 1800);
+})();
+</script>
+</body>
+</html>

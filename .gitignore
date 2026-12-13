@@ -1,0 +1,7 @@
+# build output (Vercel creates it)
+public/
+# local mirror of the colleague's site: not ours to publish
+elitecross-site/
+# editor / tool settings
+.claude/
+__pycache__/

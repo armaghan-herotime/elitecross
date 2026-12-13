@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EliteCross Mobile Tyre Fitting | The Workshop Comes To You</title>
+<meta name="description" content="EliteCross brings a fully equipped tyre workshop to your driveway, workplace or roadside. Tyre fitting, puncture repair and balancing, 24/7 across the UK.">
+<link rel="icon" href="../shared/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Caveat:wght@600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#d9d5cd;--concrete2:#cbc6bc;--paper:#f4f1ea;--ink:#121212;--steel:#232323;--steel2:#2e2e2e;
+  --gold:#d4a537;--gold-hi:#f3d483;--gold-dk:#85631a;--gold-grad:linear-gradient(135deg,#f3d483,#d4a537 50%,#94701f);
+  --mut:#5d5850;--red:#b8321f;--ok:#2f8f4e;
+  --stencil:'Big Shoulders Stencil Display',Impact,sans-serif;--body:'Archivo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
+  --ease:cubic-bezier(.2,.9,.25,1);--spring:cubic-bezier(.34,1.56,.64,1);--max:1260px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--concrete);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
+.ic{width:22px;height:22px}
+.label{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+h1,h2,h3{font-family:var(--stencil);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.01em}
+h2{font-size:clamp(46px,6.4vw,92px)}
+h2 .g{color:var(--gold-dk)}
+.dark h2 .g{color:var(--gold)}
+.hand{font-family:var(--hand);font-weight:600}
+.hazard{height:14px;background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--gold) 14px 28px);background-size:40px 14px;animation:haz 1.4s linear infinite}
+@keyframes haz{to{background-position:40px 0}}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 26px;border:0;border-radius:6px;cursor:pointer;font:800 16px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn-gold{background:var(--gold-grad);color:var(--ink);box-shadow:0 5px 0 var(--gold-dk),0 10px 20px rgba(0,0,0,.2)}
+.btn-ink{background:var(--ink);color:var(--paper);box-shadow:0 5px 0 #000,0 10px 20px rgba(0,0,0,.2)}
+.btn-wa{background:#1f9d50;color:#fff;box-shadow:0 5px 0 #136a35,0 10px 20px rgba(0,0,0,.2)}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold:hover{box-shadow:0 7px 0 var(--gold-dk),0 14px 24px rgba(0,0,0,.25)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 transparent}
+.btn svg{width:20px;height:20px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper)}
+.hdr .bar{display:flex;align-items:center;gap:26px;height:76px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:54px;height:54px;transition:transform .8s var(--spring)}
+.brand:hover img{transform:rotate(360deg)}
+.brand b{font:900 28px/1 var(--stencil);letter-spacing:.04em;text-transform:uppercase}
+.brand b span{color:var(--gold)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 14px;font:600 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#bdb7ac;border-radius:4px;transition:background .25s,color .25s}
+.nav a:hover,.nav a.on{background:rgba(212,165,55,.14);color:var(--gold-hi)}
+.hdr .btn{height:46px;font-size:14px;padding:0 18px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:0;border-radius:6px;background:var(--steel2);color:var(--paper);cursor:pointer}
+.burger svg{width:24px;height:24px;margin:auto}
+.mnav{display:none;flex-direction:column;padding:10px 28px 24px;gap:2px}
+.mnav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font:800 26px var(--stencil);text-transform:uppercase}
+.menu-open .mnav{display:flex;animation:drop .4s var(--ease)}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+
+/* hero */
+.hero{position:relative;padding:70px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero .label{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px}
+.hero .label b{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(47,143,78,.5);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(47,143,78,0)}100%{box-shadow:0 0 0 0 rgba(47,143,78,0)}}
+.hero h1{font-size:clamp(62px,9.4vw,138px)}
+.hero h1 span{display:block;clip-path:inset(0 100% 0 0);animation:spray .9s var(--ease) forwards}
+.hero h1 span:nth-child(2){animation-delay:.25s;color:var(--gold-dk)}
+.hero h1 span:nth-child(3){animation-delay:.5s}
+@keyframes spray{to{clip-path:inset(0 -5% 0 0)}}
+.hero p{max-width:520px;margin:26px 0 32px;font-size:19px;color:#2f2c28;opacity:0;animation:up .8s .8s var(--ease) forwards}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:up .8s .95s var(--ease) forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.note{position:absolute;font:600 28px/1 var(--hand);color:var(--red);transform:rotate(-6deg)}
+.hero .note{left:-6px;bottom:-54px;opacity:0;animation:up .6s 1.6s forwards}
+.copy{position:relative}
+
+.stack{position:relative;height:540px}
+.sign{position:absolute;top:0;left:50%;width:220px;margin-left:-110px;transform-origin:50% -60px;animation:swing 3.6s ease-in-out infinite;z-index:3}
+.sign::before,.sign::after{content:"";position:absolute;top:-60px;width:2px;height:62px;background:#5a554c}
+.sign::before{left:40px;transform:rotate(14deg);transform-origin:bottom}
+.sign::after{right:40px;transform:rotate(-14deg);transform-origin:bottom}
+.sign div{background:var(--ink);color:var(--gold);border:3px solid var(--gold);border-radius:8px;text-align:center;padding:12px 10px 10px;font:900 38px/1 var(--stencil);box-shadow:0 14px 26px rgba(0,0,0,.25)}
+.sign small{display:block;font:600 11px/1 var(--mono);letter-spacing:.2em;color:#cfc8ba;margin-top:6px}
+@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.tyres{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:330px}
+.tyre{position:relative;height:92px;margin-top:-6px;border-radius:44px;background:repeating-linear-gradient(90deg,#1b1b1b 0 16px,#262626 16px 20px),#1d1d1d;box-shadow:inset 0 10px 14px rgba(255,255,255,.06),inset 0 -12px 16px rgba(0,0,0,.6),0 8px 14px rgba(0,0,0,.25);opacity:0;transform:translateY(-520px);animation:fall .9s cubic-bezier(.5,0,.75,0) forwards,land .5s var(--spring) forwards}
+.tyre::after{content:"";position:absolute;left:24px;right:24px;top:50%;height:3px;margin-top:-1.5px;background:rgba(212,165,55,.55);border-radius:2px}
+.tyre:nth-child(1){animation-delay:1.5s,2.4s}.tyre:nth-child(2){animation-delay:1.1s,2s}.tyre:nth-child(3){animation-delay:.7s,1.6s}.tyre:nth-child(4){animation-delay:.3s,1.2s}
+.tyre.top{border-radius:44px 44px 44px 44px}
+.tyre.top::before{content:"";position:absolute;left:14px;right:14px;top:-34px;height:70px;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,#0b0b0b 0 32%,#3a3a3a 33% 38%,#262626 39% 100%);box-shadow:inset 0 4px 10px rgba(255,255,255,.08)}
+@keyframes fall{0%{opacity:1;transform:translateY(-520px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes land{0%{transform:translateY(0) scaleY(1)}30%{transform:translateY(6px) scaleY(.86)}65%{transform:translateY(-10px) scaleY(1.04)}100%{opacity:1;transform:none}}
+.wrench{position:absolute;right:0;bottom:40px;width:120px;color:#3a3630;transform:rotate(-30deg);opacity:0;animation:up .8s 2.6s forwards}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+[data-reveal].in{opacity:1;transform:none}
+
+.sec{padding:110px 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.head p{max-width:440px;color:var(--mut)}
+.dark{background:var(--steel);color:var(--paper)}
+.dark .label,.dark .head p{color:#a8a297}
+.plate-bg{background-color:#262626;background-image:radial-gradient(circle at 25% 25%,rgba(255,255,255,.07) 2px,transparent 3px),radial-gradient(circle at 75% 75%,rgba(255,255,255,.07) 2px,transparent 3px),linear-gradient(45deg,transparent 46%,rgba(255,255,255,.045) 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,rgba(255,255,255,.03) 47% 53%,transparent 54%);background-size:26px 26px}
+
+/* tread checker */
+.checker{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.gaugebox{background:var(--paper);border-radius:14px;padding:34px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 30px 60px -30px rgba(0,0,0,.35)}
+.tread svg{width:100%;height:auto}
+.tread .blk{transition:y .5s var(--spring),height .5s var(--spring),fill .4s}
+.tread .legal{stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.range{margin-top:26px}
+.range input{width:100%;-webkit-appearance:none;appearance:none;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--red) 0 20%,#d98b1e 20% 37.5%,var(--ok) 37.5%);outline:0}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--ink);border:4px solid var(--gold);cursor:grab;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .2s}
+.range input::-webkit-slider-thumb:active{transform:scale(1.15);cursor:grabbing}
+.range input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--ink);border:4px solid var(--gold);cursor:grab}
+.range .ticks{display:flex;justify-content:space-between;margin-top:10px;font:600 12px var(--mono);color:var(--mut)}
+.verdict{margin-top:6px}
+.verdict .mm{font:900 110px/.9 var(--stencil);font-variant-numeric:tabular-nums}
+.verdict .mm small{font-size:.4em;color:var(--mut)}
+.verdict .st{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:6px;font:800 14px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:background .3s}
+.verdict p{margin:18px 0 26px;color:var(--mut);min-height:84px}
+.verdict .fine{font-size:13px;color:var(--mut);margin-top:16px}
+
+/* tool chest */
+.chest{border-radius:16px;padding:16px;background:linear-gradient(180deg,#1c1c1c,#111);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.06)}
+.drawer{border-radius:10px;margin-bottom:12px;background:#202020;box-shadow:inset 0 2px 0 rgba(255,255,255,.05),0 3px 0 #000}
+.drawer:last-child{margin-bottom:0}
+.d-front{width:100%;display:flex;align-items:center;gap:18px;padding:18px 22px;border:0;background:linear-gradient(180deg,#2a2a2a,#1f1f1f);border-radius:10px;cursor:pointer;text-align:left;color:var(--paper);transition:transform .45s var(--spring),box-shadow .45s}
+.d-front:hover{transform:translateY(-2px)}
+.drawer.open .d-front{transform:translateY(-4px) scale(1.01);box-shadow:0 16px 30px rgba(0,0,0,.55)}
+.d-front .tagl{background:var(--paper);color:var(--ink);font:600 12px var(--mono);letter-spacing:.12em;padding:6px 10px;border-radius:3px;text-transform:uppercase}
+.d-front h3{font-size:34px;flex:1}
+.d-front .cnt{font:600 13px var(--mono);color:#a8a297}
+.d-front .handle{width:120px;height:14px;border-radius:7px;background:var(--gold-grad);box-shadow:0 3px 0 var(--gold-dk);transition:transform .45s var(--spring)}
+.drawer.open .handle{transform:translateY(3px)}
+.d-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.drawer.open .d-body{grid-template-rows:1fr}
+.d-body>div{overflow:hidden}
+.peg{padding:30px 22px 34px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;background-color:#c6a76a;background-image:radial-gradient(circle,#7b6235 3px,transparent 3.5px);background-size:28px 28px;background-position:14px 14px;border-radius:0 0 10px 10px;box-shadow:inset 0 10px 20px rgba(0,0,0,.35)}
+.htag{position:relative;perspective:900px;height:230px;cursor:pointer;transform-origin:50% 0;animation:hang .9s var(--spring) backwards}
+.drawer.open .htag{animation-name:hang}
+.htag:nth-child(2){animation-delay:.08s}.htag:nth-child(3){animation-delay:.16s}.htag:nth-child(4){animation-delay:.24s}.htag:nth-child(5){animation-delay:.32s}
+@keyframes hang{from{transform:rotate(-18deg) translateY(-20px);opacity:0}}
+.htag:hover{animation:wobble .9s ease-in-out}
+@keyframes wobble{20%{transform:rotate(5deg)}45%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}100%{transform:none}}
+.htag-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--spring)}
+.htag.flip .htag-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:10px;padding:34px 18px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--ink);box-shadow:0 10px 18px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.face::before{content:"";position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#c6a76a;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.face .ico{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;background:var(--ink);color:var(--gold);margin:6px 0 14px}
+.face h4{font:800 19px/1.1 var(--body);margin-bottom:6px}
+.face p{font-size:14px;color:var(--mut);flex:1}
+.face .flipme{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+.face.back{transform:rotateY(180deg);background:var(--ink);color:var(--paper)}
+.face.back p{color:#c9c2b4}
+.face.back ul{list-style:none;font-size:13px;display:grid;gap:4px;margin:8px 0 12px}
+.face.back li::before{content:"✓ ";color:var(--gold)}
+.face.back a{align-self:flex-start;font:800 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:var(--gold);padding:8px 12px;border-radius:4px}
+
+/* job sheet */
+.jobs{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+.sheet{position:relative;background:var(--paper);border-radius:4px;padding:40px 40px 30px;transform:rotate(-1.2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.35);background-image:repeating-linear-gradient(transparent 0 43px,rgba(60,90,160,.16) 43px 44px);background-position:0 90px}
+.sheet::before{content:"";position:absolute;top:-20px;left:50%;width:120px;height:40px;margin-left:-60px;border-radius:6px;background:linear-gradient(#9a9a9a,#6c6c6c);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.sheet h3{font-size:40px;margin-bottom:4px}
+.sheet .label{margin-bottom:22px;display:block}
+.job{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:16px 0;border-top:1px dashed rgba(0,0,0,.18)}
+.box{width:40px;height:40px;border:2.5px solid var(--ink);border-radius:4px;display:grid;place-items:center}
+.box svg{width:34px;height:34px;color:var(--red);stroke-width:3;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .5s var(--ease) .2s}
+.job.in .box svg{stroke-dashoffset:0}
+.job h4{font:800 20px var(--body)}
+.job p{color:var(--mut)}
+.job .hand{display:block;color:var(--red);font-size:24px;opacity:0;transform:translateX(-10px);transition:opacity .4s .6s,transform .4s .6s}
+.job.in .hand{opacity:1;transform:none}
+
+/* plates */
+.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.plate{position:relative;padding:28px 24px 26px;border-radius:8px;background:linear-gradient(160deg,#4a4a4a,#2b2b2b 55%,#3a3a3a);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(160deg,#474747,#2a2a2a 55%,#383838);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.4),0 14px 24px -10px rgba(0,0,0,.6);transition:transform .5s var(--spring);transform-origin:20px 20px}
+.plate::before,.plate::after{content:"";position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bbb,#555);box-shadow:0 1px 1px rgba(0,0,0,.6)}
+.plate::before{left:12px}.plate::after{right:12px}
+.plate:hover{transform:rotate(-3deg) translateY(-4px)}
+.plate .ic{width:32px;height:32px;color:var(--gold);margin:14px 0 16px}
+.plate h3{font-size:30px;color:#efe9dd;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)}
+.plate p{color:#b4ad9f;font-size:15px}
+
+/* sidewall brands */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.sidewall{position:relative;width:100%;max-width:560px;aspect-ratio:1;justify-self:center}
+.sidewall svg{width:100%;height:100%}
+.sidewall text{font:800 17px var(--body);text-transform:uppercase;fill:#cfc8ba}
+.sidewall .inner text{font-size:14px;fill:var(--gold)}
+.sidewall .c{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 40% 35%,#3b3b3b,#151515);box-shadow:inset 0 0 0 6px var(--gold),0 0 0 10px #0d0d0d}
+.sidewall .c b{display:block;font:900 56px/1 var(--stencil);color:var(--gold)}
+.sidewall .c small{font:600 11px var(--mono);letter-spacing:.14em;color:#cfc8ba}
+
+/* coverage */
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.ltags{display:flex;flex-wrap:wrap;gap:10px}
+.ltag{position:relative;padding:9px 14px 9px 26px;background:var(--paper);border-radius:4px 10px 10px 4px;font:700 14px var(--body);box-shadow:0 3px 0 rgba(0,0,0,.1);transform:rotate(var(--r));transition:transform .4s var(--spring)}
+.ltag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--concrete);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.ltag:hover{transform:rotate(0) scale(1.08)}
+.pcf{display:flex;gap:10px;margin-top:28px;max-width:460px}
+.pcf input{flex:1;min-width:0;height:58px;border:3px solid var(--ink);border-radius:6px;background:var(--paper);padding:0 16px;font:700 18px var(--mono);text-transform:uppercase;outline:0}
+.pcf input:focus{border-color:var(--gold-dk)}
+.pcf.bad input{border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pc-out{margin-top:14px;min-height:28px;font-weight:700}
+.pc-out.ok{color:var(--ok)}.pc-out.no{color:var(--red)}
+
+/* job card form */
+.card{position:relative;max-width:900px;margin:0 auto;background:var(--paper);border-radius:6px;padding:46px;box-shadow:0 40px 80px -30px rgba(0,0,0,.4)}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:20px;background:radial-gradient(circle at 10px 0,transparent 9px,var(--paper) 10px) 0 0/20px 20px repeat-x}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:3px solid var(--ink);margin-bottom:26px}
+.card-head h3{font-size:54px}
+.card-head img{width:72px;height:72px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl.full{grid-column:1/-1}
+.fl label{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.fl input,.fl select,.fl textarea{border:0;border-bottom:2px solid var(--ink);background:transparent;padding:8px 2px;font:600 28px/1.1 var(--hand);outline:0;border-radius:0;color:#1d3b8a}
+.fl select{font:600 16px var(--body);color:var(--ink);padding:10px 2px;cursor:pointer}
+.fl textarea{resize:vertical;min-height:70px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(0,0,0,.15) 33px 34px)}
+.fl input:focus,.fl textarea:focus{border-color:var(--gold-dk)}
+.fl .err{display:none;font-size:13px;color:var(--red)}
+.fl.bad .err{display:block}
+.fl.bad input{border-color:var(--red)}
+.issues{display:flex;flex-wrap:wrap;gap:10px}
+.issues label{display:flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid var(--ink);border-radius:4px;cursor:pointer;font:700 14px var(--body);text-transform:none;letter-spacing:0;color:var(--ink);transition:background .2s,color .2s}
+.issues input{accent-color:var(--gold-dk);width:16px;height:16px}
+.issues label:has(input:checked){background:var(--ink);color:var(--gold-hi)}
+.card .btn{margin-top:30px}
+.stamp{position:absolute;right:46px;bottom:110px;padding:10px 18px;border:5px solid var(--red);border-radius:8px;color:var(--red);font:900 44px/1 var(--stencil);transform:rotate(-12deg) scale(3);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamp.on{animation:stamp .45s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes stamp{to{opacity:.9;transform:rotate(-12deg) scale(1)}}
+.sent{display:none;margin-top:26px;padding:20px;border-radius:6px;background:var(--ink);color:var(--paper);align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sent.on{display:flex;animation:up .5s .4s var(--ease) both}
+
+footer{color:#cfc8ba;padding:70px 0 120px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer h4{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--gold-hi)}
+.legal{margin-top:50px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:8px}
+.dock a{flex:1;height:56px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px var(--body);text-transform:uppercase}
+.dock .c{background:var(--gold-grad);color:var(--ink);box-shadow:0 4px 0 var(--gold-dk)}.dock .w{background:#1f9d50;color:#fff;box-shadow:0 4px 0 #136a35}
+.cookie{position:fixed;left:20px;bottom:20px;z-index:70;max-width:380px;padding:22px;border-radius:8px;background:var(--paper);box-shadow:0 0 0 3px var(--ink),0 20px 40px rgba(0,0,0,.3);transform:translateY(140%) rotate(-3deg);transition:transform .7s var(--spring)}
+.cookie.show{transform:rotate(-1deg)}
+.cookie h4{font:900 28px var(--stencil);text-transform:uppercase}
+.cookie p{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.cookie div{display:flex;gap:10px}
+.cookie .btn{height:44px;font-size:13px;padding:0 16px}
+
+@media(max-width:1060px){
+  .nav,.hdr .bar>.btn{display:none}.burger{display:grid}
+  .hero .wrap,.checker,.jobs,.wall,.cover{grid-template-columns:1fr}
+  .stack{height:440px;order:-1}
+  .peg{grid-template-columns:repeat(2,1fr)}
+  .plates{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .sec{padding:80px 0}
+  .hero{padding-top:40px}
+  .stack{height:330px;transform:scale(.72);transform-origin:50% 100%;margin-top:-30px}
+  .hero .note{display:none}
+  .d-front{flex-wrap:wrap;gap:10px}.d-front h3{font-size:28px;flex-basis:100%;order:-1}.d-front .handle{width:70px;margin-left:auto}
+  .peg{grid-template-columns:1fr}
+  .plates{grid-template-columns:1fr}
+  .verdict .mm{font-size:84px}
+  .card{padding:28px 20px}.card-head h3{font-size:40px}.rows{grid-template-columns:1fr}.stamp{right:16px;bottom:150px;font-size:32px}
+  .sheet{padding:34px 22px 24px}
+  .fgrid{grid-template-columns:1fr}
+  .dock{display:flex}
+  .cookie{left:12px;right:12px;bottom:84px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<header class="hdr" id="hdr">
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="EliteCross home"><img src="../shared/elitecross-logo.png" alt="EliteCross Mobile Tyre Fitting logo" width="54" height="54"><b>Elite<span>Cross</span></b></a>
+    <nav class="nav" aria-label="Main"><a href="#tread">Tread check</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#why">Why us</a><a href="#book">Book</a></nav>
+    <a class="btn btn-gold" data-tel href="#"><span data-icon="phone"></span><span data-phone></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span data-icon="plus"></span></button>
+  </div>
+  <nav class="mnav wrap" id="mnav" aria-label="Mobile"><a href="#tread">Tread check</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#why">Why us</a><a href="#book">Book</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <span class="label"><b></b>Mobile workshop · open 24/7 · UK-wide</span>
+      <h1><span>The tyre</span><span>workshop</span><span>comes to you.</span></h1>
+      <p>Our vans carry the tyres, the machines and a trained technician. Fitting, puncture repair and balancing done on your driveway, at work or at the roadside.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" data-tel href="#"><span data-icon="phone"></span>Call <span data-phone></span></a>
+        <a class="btn btn-ink" href="#book">Book a fitter</a>
+      </div>
+      <span class="note">no garage visit!</span>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="sign"><div>OPEN 24/7<small>MOBILE TYRE FITTING</small></div></div>
+      <div class="tyres"><div class="tyre top"></div><div class="tyre"></div><div class="tyre"></div><div class="tyre"></div></div>
+      <svg class="wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 0-5-5L14 6z" transform="translate(-2 0)"/></svg>
+    </div>
+  </div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+
+<section class="sec" id="tread">
+  <div class="wrap checker">
+    <div class="gaugebox" data-reveal>
+      <div class="tread" aria-hidden="true">
+        <svg viewBox="0 0 520 220" id="treadSvg">
+          <rect x="0" y="170" width="520" height="50" rx="6" fill="#2a2a2a"/>
+          <g id="blocks"></g>
+          <line class="legal" x1="0" x2="520" stroke="#b8321f" stroke-width="2" id="legalLine"/>
+          <text x="8" id="legalTxt" font-family="IBM Plex Mono, monospace" font-size="12" fill="#b8321f">UK LEGAL MINIMUM 1.6MM</text>
+        </svg>
+      </div>
+      <div class="range">
+        <label class="label" for="depth" style="display:block;margin-bottom:14px">Drag to your tread depth</label>
+        <input type="range" id="depth" min="0" max="8" step="0.1" value="5" aria-valuetext="5.0 millimetres">
+        <div class="ticks"><span>0mm</span><span>1.6</span><span>3</span><span>8mm (new)</span></div>
+      </div>
+    </div>
+    <div data-reveal style="--i:2">
+      <span class="label">Free tread check</span>
+      <h2 style="margin:14px 0 20px">How much grip <span class="g">is left?</span></h2>
+      <div class="verdict" aria-live="polite">
+        <div class="mm"><span id="mm">5.0</span><small>mm</small></div>
+        <span class="st" id="st"></span>
+        <p id="advice"></p>
+        <a class="btn btn-gold" href="#book" id="treadCta">Book a fitter</a>
+        <p class="fine">UK law requires at least 1.6mm across the central three-quarters of the tread, all the way around. Not sure how to measure? Our technician will check for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark plate-bg" id="services">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="label">The tool chest</span><h2 style="margin-top:14px">Sixteen jobs, <span class="g">one van</span></h2></div><p>Open a drawer to see the services in it. Tap a tag to turn it over for the details.</p></div>
+    <div class="chest" id="chest" data-reveal style="--i:1"></div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap jobs">
+    <div data-reveal>
+      <span class="label">How it works</span>
+      <h2 style="margin:14px 0 20px">Your job, <span class="g">start to finish</span></h2>
+      <p style="color:var(--mut);max-width:420px">Every call becomes a job sheet. Here's what happens, in order, from the moment you get in touch.</p>
+      <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a class="btn btn-ink" data-tel href="#">Start a job</a><a class="btn btn-wa" data-wa href="#"><span data-wa-ic></span>WhatsApp</a></div>
+    </div>
+    <div class="sheet" data-reveal style="--i:2">
+      <h3>Job sheet</h3><span class="label">EliteCross mobile tyre fitting</span>
+      <div id="jobList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark plate-bg" id="why">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="label">Why EliteCross</span><h2 style="margin-top:14px">Built <span class="g">properly</span></h2></div><p>Fast response, fair prices and real workmanship. No unnecessary delays and no hidden charges.</p></div>
+    <div class="plates" id="plates"></div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Tyre brands">
+  <div class="wrap wall">
+    <div data-reveal>
+      <span class="label">Brands we fit</span>
+      <h2 style="margin:14px 0 20px">Read it off <span class="g">the sidewall</span></h2>
+      <p style="color:var(--mut);max-width:440px">Budget, mid-range and premium tyres for cars, SUVs, 4x4s, EVs and vans. Tell us what's on your sidewall now, or ask your technician what they'd recommend.</p>
+    </div>
+    <div class="sidewall" id="sidewall" data-reveal style="--i:2">
+      <svg viewBox="0 0 560 560" aria-hidden="true">
+        <defs>
+          <path id="ringA" d="M280 280 m-236 0 a236 236 0 1 1 472 0 a236 236 0 1 1 -472 0"/>
+          <path id="ringB" d="M280 280 m-182 0 a182 182 0 1 1 364 0 a182 182 0 1 1 -364 0"/>
+        </defs>
+        <circle cx="280" cy="280" r="276" fill="#161616"/>
+        <circle cx="280" cy="280" r="268" fill="none" stroke="#242424" stroke-width="2" stroke-dasharray="3 9"/>
+        <circle cx="280" cy="280" r="210" fill="#1d1d1d"/>
+        <g class="outer" id="outerRing"><text><textPath href="#ringA" id="tpA"></textPath></text></g>
+        <g class="inner" id="innerRing"><text><textPath href="#ringB" id="tpB"></textPath></text></g>
+      </svg>
+      <div class="c"><div><b>20+</b><small>TYRE BRANDS</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="coverage" style="padding-top:0">
+  <div class="wrap cover">
+    <div data-reveal>
+      <span class="label">Where we work</span>
+      <h2 style="margin:14px 0 20px">Wherever <span class="g">you're parked</span></h2>
+      <p style="color:var(--mut);max-width:440px">Our mobile technicians cover the whole UK. Pop your postcode in to check, then call for an arrival time.</p>
+      <form class="pcf" id="pcf" novalidate><input id="pcIn" placeholder="POSTCODE" aria-label="Postcode" autocomplete="postal-code"><button class="btn btn-ink">Check</button></form>
+      <p class="pc-out" id="pcOut" aria-live="polite"></p>
+    </div>
+    <div class="ltags" id="ltags" data-reveal style="--i:2"></div>
+  </div>
+</section>
+
+<section class="sec" id="book" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head" data-reveal style="justify-content:center;text-align:center"><div><span class="label">Book a fitter</span><h2 style="margin-top:14px">Fill in a <span class="g">job card</span></h2></div></div>
+    <form class="card" id="jobCard" novalidate data-reveal style="--i:1">
+      <div class="card-head"><div><h3>Job card</h3><span class="label">Date: <span id="today"></span></span></div><img src="../shared/elitecross-logo.png" alt="" width="72" height="72" loading="lazy"></div>
+      <div class="rows">
+        <div class="fl full"><label>What's the problem?</label><div class="issues" id="issues"></div></div>
+        <div class="fl" data-field><label for="jName">Customer name</label><input id="jName" name="Name" autocomplete="name" data-rule="required"><span class="err">Please add your name.</span></div>
+        <div class="fl" data-field><label for="jPhone">Phone</label><input id="jPhone" name="Phone" type="tel" autocomplete="tel" data-rule="required|phone"><span class="err">Enter a valid UK phone number.</span></div>
+        <div class="fl" data-field><label for="jPost">Postcode</label><input id="jPost" name="Postcode" autocomplete="postal-code" data-rule="required|postcode"><span class="err">Enter a full UK postcode.</span></div>
+        <div class="fl"><label for="jSvc">Service</label><select id="jSvc" name="Service"></select></div>
+        <div class="fl full"><label for="jNotes">Tyre size / notes</label><textarea id="jNotes" name="Notes"></textarea></div>
+      </div>
+      <button class="btn btn-gold" type="submit">Submit job card <span data-icon="arrow"></span></button>
+      <div class="stamp" id="stamp" aria-hidden="true">READY</div>
+      <div class="sent" id="sent" aria-live="polite"><span>Job card ready. Send it to our team on WhatsApp for a price and arrival time.</span><a class="btn btn-wa" id="sendWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="hazard" aria-hidden="true"></div>
+<footer class="plate-bg">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#top" class="brand" style="color:var(--paper);margin-bottom:14px"><img src="../shared/elitecross-logo.png" alt="" width="54" height="54" loading="lazy"><b>Elite<span>Cross</span></b></a><p style="max-width:320px">A fully equipped tyre workshop on wheels. Day or night, across the UK.</p></div>
+      <div><h4>Services</h4><ul id="fSvc"></ul></div>
+      <div><h4>Contact</h4><ul><li><a data-tel href="#" data-phone></a></li><li><a data-wa href="#">WhatsApp</a></li><li><a data-email href="#"></a></li><li>Open 24 hours, 7 days</li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; <span data-year></span> EliteCross Mobile Tyre Fitting</span><span><a href="#">Privacy</a> · <a href="#">Cookies</a> · <a href="#">Terms</a></span></div>
+  </div>
+</footer>
+
+<div class="dock"><a class="c" data-tel href="#">Call</a><a class="w" data-wa href="#">WhatsApp</a></div>
+<div class="cookie" id="cookie" hidden role="dialog" aria-label="Cookie consent"><h4>Cookies</h4><p>Essential cookies keep this site running. Allow analytics too so we can improve it?</p><div><button class="btn btn-gold" data-consent="all">Allow</button><button class="btn btn-ink" data-consent="essential">Essential only</button></div></div>
+
+<script src="../shared/data.js"></script>
+<script>
+(function(){
+  var E = EC, $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+  $$("[data-icon]").forEach(function(el){ el.innerHTML = E.icon(el.dataset.icon); });
+  $$("[data-wa-ic]").forEach(function(el){ el.outerHTML = E.WA; });
+
+  // mobile menu
+  var burger = $("#burger");
+  burger.addEventListener("click", function(){ var o = !document.body.classList.contains("menu-open"); document.body.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", o); burger.style.transform = o ? "rotate(45deg)" : ""; });
+  $$("#mnav a").forEach(function(a){ a.addEventListener("click", function(){ document.body.classList.remove("menu-open"); burger.style.transform = ""; burger.setAttribute("aria-expanded", false); }); });
+
+  // scrollspy
+  var navA = $$(".nav a");
+  var spy = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) navA.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
+  ["tread","services","process","why","book"].forEach(function(id){ spy.observe(document.getElementById(id)); });
+
+  // tread depth checker: 8 rubber blocks whose height follows the slider
+  var blocks = $("#blocks"), N = 8, W = 520 / N, base = 170, k = 18; // 18px per mm
+  var bh = "";
+  for (var i = 0; i < N; i++) bh += '<rect class="blk" x="' + (i * W + 8) + '" width="' + (W - 16) + '" rx="4"/>';
+  blocks.innerHTML = bh;
+  var rects = $$("#blocks rect"), legalY = base - 1.6 * k;
+  $("#legalLine").setAttribute("y1", legalY); $("#legalLine").setAttribute("y2", legalY);
+  $("#legalTxt").setAttribute("y", legalY - 8);
+  var depth = $("#depth"), mm = $("#mm"), st = $("#st"), adv = $("#advice");
+  function tread(){
+    var d = +depth.value, h = Math.max(d * k, 2), col, label, text;
+    if (d < 1.6) { col = "#b8321f"; label = "Illegal"; text = "Below the legal limit. Driving on this tyre risks a fine and penalty points, and it won't grip in the wet. Replace it now: we can fit a new one today."; }
+    else if (d < 3) { col = "#d98b1e"; label = "Replace soon"; text = "Legal, but stopping distances in the wet get noticeably longer below 3mm. Many drivers replace at this point. Book a fitting at a time that suits you."; }
+    else { col = "#2f8f4e"; label = "Good"; text = "Plenty of tread left. Keep an eye on pressures and check again every month, especially before long journeys."; }
+    rects.forEach(function(r){ r.setAttribute("y", base - h); r.setAttribute("height", h); r.setAttribute("fill", d < 1.6 ? "#3b2a26" : "#333"); });
+    mm.textContent = d.toFixed(1);
+    st.textContent = label; st.style.background = col;
+    adv.textContent = text;
+    depth.setAttribute("aria-valuetext", d.toFixed(1) + " millimetres, " + label);
+    $("#treadCta").style.display = d < 3 ? "" : "none";
+  }
+  depth.addEventListener("input", tread); tread();
+  // demo: sweep the slider down once when the checker first appears
+  var demo = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting || E.reduced) return; demo.disconnect();
+    var v = 8, t = setInterval(function(){ v -= .15; depth.value = v.toFixed(1); tread(); if (v <= 4.2) clearInterval(t); }, 30);
+  }, { threshold: .5 });
+  demo.observe(depth);
+
+  // tool chest drawers
+  var chest = $("#chest"), ch = "";
+  Object.keys(E.cats).forEach(function(c, di){
+    var list = E.services.filter(function(s){ return s.cat === c; });
+    ch += '<div class="drawer' + (di === 0 ? " open" : "") + '"><button class="d-front" aria-expanded="' + (di === 0) + '" aria-controls="dr-' + c + '"><span class="tagl">Drawer ' + (di + 1) + "</span><h3>" + E.cats[c] + '</h3><span class="cnt">' + list.length + ' jobs</span><span class="handle"></span></button><div class="d-body" id="dr-' + c + '"><div><div class="peg">' +
+      list.map(function(s){ return '<div class="htag" tabindex="0" role="button" aria-pressed="false" aria-label="' + E.esc(s.title) + ', show details"><div class="htag-in"><div class="face"><div class="ico">' + E.icon(s.icon) + "</div><h4>" + E.esc(s.title) + "</h4><p>" + E.esc(s.short) + '</p><span class="flipme">Turn over ↻</span></div><div class="face back"><h4>' + E.esc(s.title) + "</h4><p>" + E.esc(s.long) + "</p><ul>" + s.points.map(function(p){ return "<li>" + E.esc(p) + "</li>"; }).join("") + '</ul><a href="#book" data-book="' + s.id + '">Book it</a></div></div></div>'; }).join("") +
+      "</div></div></div></div>";
+  });
+  chest.innerHTML = ch;
+  chest.addEventListener("click", function(e){
+    var f = e.target.closest(".d-front");
+    if (f) {
+      var d = f.parentNode, open = !d.classList.contains("open");
+      $$(".drawer").forEach(function(x){ x.classList.remove("open"); x.querySelector(".d-front").setAttribute("aria-expanded", false); });
+      if (open) { d.classList.add("open"); f.setAttribute("aria-expanded", true); d.querySelectorAll(".htag").forEach(function(t){ t.style.animation = "none"; t.offsetWidth; t.style.animation = ""; }); }
+      return;
+    }
+    var t = e.target.closest(".htag");
+    if (t && !e.target.closest("a")) { t.classList.toggle("flip"); t.setAttribute("aria-pressed", t.classList.contains("flip")); }
+  });
+  chest.addEventListener("keydown", function(e){ var t = e.target.closest(".htag"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
+
+  // job sheet: each line gets ticked as it scrolls into view
+  var notes = ["takes 1 min", "van on the way", "done on your drive", "safe to drive ✓"];
+  $("#jobList").innerHTML = E.steps.map(function(s, i){ return '<div class="job"><div class="box">' + E.icon("check") + "</div><div><h4>" + (i + 1) + ". " + s.title + "</h4><p>" + s.text + '</p><span class="hand">' + notes[i] + "</span></div></div>"; }).join("");
+  var jio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); jio.unobserve(e.target); } }); }, { rootMargin: "0px 0px -25% 0px" });
+  $$(".job").forEach(function(j){ jio.observe(j); });
+
+  // plates
+  $("#plates").innerHTML = E.features.map(function(f, i){ return '<article class="plate" data-reveal style="--i:' + i + '">' + E.icon(f.icon) + "<h3>" + f.title + "</h3><p>" + f.text + "</p></article>"; }).join("");
+
+  // sidewall: two rings of brand names, turned by scroll
+  var half = E.brands.length / 2;
+  function ring(id, list, r){ var tp = $(id); tp.textContent = list.join(" · ") + " · "; tp.setAttribute("textLength", (2 * Math.PI * r - 4).toFixed(1)); tp.setAttribute("lengthAdjust", "spacing"); }
+  ring("#tpA", E.brands.slice(0, half), 236); ring("#tpB", E.brands.slice(half), 182);
+  var oR = $("#outerRing"), iR = $("#innerRing"), sw = $("#sidewall"), drift = 0;
+  (function spin(){
+    if (!E.reduced) {
+      drift += .05;
+      var r = sw.getBoundingClientRect(), p = (innerHeight - r.top) * .12;
+      oR.setAttribute("transform", "rotate(" + (p + drift).toFixed(2) + " 280 280)");
+      iR.setAttribute("transform", "rotate(" + (-p * 1.3 - drift).toFixed(2) + " 280 280)");
+    }
+    requestAnimationFrame(spin);
+  })();
+
+  // coverage tags
+  $("#ltags").innerHTML = E.cities.map(function(c, i){ return '<span class="ltag" style="--r:' + (((i * 37) % 7) - 3) + 'deg">' + c + "</span>"; }).join("");
+  $("#pcf").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = $("#pcIn").value.trim(), out = $("#pcOut"), f = this;
+    f.classList.remove("bad"); void f.offsetWidth;
+    if (!E.UK_POSTCODE.test(v)) { f.classList.add("bad"); out.className = "pc-out no"; out.textContent = "That doesn't look like a full UK postcode."; return; }
+    out.className = "pc-out ok"; out.textContent = "Yes, we cover " + v.toUpperCase().match(/^[A-Z]{1,2}\d[A-Z\d]?/)[0] + ". Call " + E.contact.phone + " for an arrival time.";
+  });
+
+  // job card
+  $("#today").textContent = new Date().toLocaleDateString("en-GB");
+  var issues = ["Puncture", "Blowout", "Worn tyres", "Locking nut", "Vibration", "Valve leak"];
+  $("#issues").innerHTML = issues.map(function(x){ return '<label><input type="checkbox" name="Problem" value="' + x + '">' + x + "</label>"; }).join("");
+  var sel = $("#jSvc");
+  sel.innerHTML = '<option value="">Not sure yet</option>' + E.services.map(function(s){ return '<option value="' + s.id + '">' + E.esc(s.title) + "</option>"; }).join("");
+  document.addEventListener("click", function(e){ var a = e.target.closest("[data-book]"); if (a) sel.value = a.dataset.book; });
+  $("#jobCard").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!E.validate(this)) return;
+    var data = { Problem: $$("#issues input:checked").map(function(x){ return x.value; }).join(", ") };
+    ["Name", "Phone", "Postcode"].forEach(function(k){ data[k] = this.elements[k].value.trim(); }, this);
+    data.Service = sel.value ? sel.options[sel.selectedIndex].text : "Not sure yet";
+    data.Notes = this.elements.Notes.value.trim();
+    $("#sendWa").href = E.submitLead(data);
+    $("#stamp").classList.remove("on"); void $("#stamp").offsetWidth; $("#stamp").classList.add("on");
+    $("#sent").classList.add("on");
+  });
+
+  $("#fSvc").innerHTML = E.services.slice(0, 6).map(function(s){ return '<li><a href="#services">' + s.title + "</a></li>"; }).join("");
+  E.wireContacts(); E.reveal(); setTimeout(function(){ E.cookieBanner($("#cookie")); }, 2600);
+})();
+</script>
+</body>
+</html>
