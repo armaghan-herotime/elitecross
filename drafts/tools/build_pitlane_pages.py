@@ -358,7 +358,7 @@ def areas():
     body = hero([("Areas we cover", None)], ["Mobile tyre fitting", "nationwide"], m["lede"], pills=[("pin", "Cities, towns & motorways"), ("clock", "24/7 emergency cover")])
     body += sec(f'''{head("Our fleet", "Vans out across the UK", "Drag and zoom to explore. Click a city to see it up close.", em="the UK")}
 <div class="fleet-grid" data-reveal style="--i:1"><div class="fleet-box"><div id="fleetMap" role="region" aria-label="Map of UK cities we cover"></div><button type="button" class="fleet-reset" id="fleetReset">&#8634; Whole UK</button><div class="legend" aria-hidden="true"><span><i></i>Cities</span><span><i class="v"></i>Vans</span><span><i class="m"></i>Motorways</span></div></div>
-<aside class="feed"><span class="eyebrow">Dispatch</span><h3>On the road</h3><ul id="feed" aria-live="off"></ul><div class="count"><span id="feedN">0</span><small>Stops in this demo</small></div></aside></div>''', sid="fleet")
+<aside class="feed"><span class="eyebrow">Dispatch</span><h3>On the road</h3><ul id="feed" aria-live="off"></ul><div class="count"><span id="feedN">163</span><small>Stops</small></div></aside></div>''', sid="fleet")
     body += sec(head("Cities & towns", "Where we work", "Gold names have their own local page. We also cover the towns and villages around every area listed.", em="work") + f'<div class="regions">{regs}</div>', "carbon")
     body += sec(f'''<div class="cov-head" data-reveal><span class="eyebrow">Coverage check</span><h2 style="margin-top:14px">Are we near <em>you?</em></h2><p class="lede">Pop in your postcode, then call for an arrival time.</p></div>
 <div class="gantry" data-reveal><div class="led" id="led" aria-live="off"></div></div>

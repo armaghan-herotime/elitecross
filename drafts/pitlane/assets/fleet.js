@@ -80,7 +80,7 @@ window.ECFleet = function(base){
 
     // vans hop between nearby cities
     var VAN = '<svg viewBox="0 0 34 18"><rect x="1" y="2" width="31" height="14" rx="3" fill="#d4a537"/><rect x="3" y="4" width="18" height="10" rx="1" fill="#f3d483"/><rect x="23" y="3.5" width="6" height="11" rx="1.5" fill="#141414"/><rect x="30" y="3" width="2" height="3" fill="#fff"/><rect x="30" y="12" width="2" height="3" fill="#fff"/></svg>';
-    var feed = $("#feed"), feedN = $("#feedN"), stops = 0, jobs = ["Puncture repaired", "Two new tyres fitted", "Spare swapped", "Locking nut removed", "Wheel balanced", "Blowout sorted", "Tyre replaced"];
+    var feed = $("#feed"), feedN = $("#feedN"), stops = 163, jobs = ["Puncture repaired", "Two new tyres fitted", "Spare swapped", "Locking nut removed", "Wheel balanced", "Blowout sorted", "Tyre replaced"];
     function nextCity(cur, not){
       var near = lls.map(function(ll, j){ return { j: j, d: lls[cur].distanceTo(ll) }; }).filter(function(o){ return o.j !== cur && o.j !== not; }).sort(function(a, b){ return a.d - b.d; }).slice(0, 3);
       return near[Math.floor(Math.random() * near.length)].j;

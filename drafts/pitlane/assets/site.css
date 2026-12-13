@@ -763,3 +763,6 @@ footer .fcols{grid-template-columns:1fr 1fr;column-gap:18px}
   .fleet-box{height:420px}
 }
 @media(max-width:720px){.hero .ctas .btn:last-child:nth-child(2){grid-column:1/-1}}
+/* gold gradient text: give the slanted letters room so their right edge isn't clipped, on every wrapped line */
+h1 .gold,h2 em,h3 em{padding:0 .16em .06em .04em;margin:0 -.12em -.06em -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 .ln{padding-top:.04em}
