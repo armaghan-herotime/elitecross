@@ -4,13 +4,22 @@ window.ECFleet = function(base){
   if (!$("#fleetMap")) return;
   // fleet map: Leaflet loads only when the section gets close
   var fleet = $("#fleetMap");
-  var fio = new IntersectionObserver(function(es){
-    if (!es[0].isIntersecting) return; fio.disconnect();
+  function load(){
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = base + "leaflet.css"; document.head.appendChild(css);
     var js = document.createElement("script"); js.src = base + "leaflet.js"; js.onload = initFleet; js.onerror = function(){ fleet.classList.add("fail"); };
     document.head.appendChild(js);
-  }, { rootMargin: "600px" });
-  fio.observe(fleet);
+  }
+  if (innerWidth <= 720) {
+    // phones: no heavy map download until the visitor asks for it
+    var tap = document.createElement("button");
+    tap.type = "button"; tap.className = "map-tap";
+    tap.innerHTML = E.icon("pin") + "<b>Tap to load the live map</b><small>Shows our vans moving around the UK</small>";
+    tap.addEventListener("click", function(){ tap.remove(); load(); });
+    fleet.appendChild(tap);
+  } else {
+    var fio = new IntersectionObserver(function(es){ if (!es[0].isIntersecting) return; fio.disconnect(); load(); }, { rootMargin: "600px" });
+    fio.observe(fleet);
+  }
 
   function initFleet(){
     // [lat, lng, show label at full-UK zoom]
@@ -38,7 +47,7 @@ window.ECFleet = function(base){
     ];
     var names = Object.keys(PTS), lls = names.map(function(n){ return L.latLng(PTS[n][0], PTS[n][1]); });
     var bounds = L.latLngBounds(lls), userMoved = false, resetBtn = $("#fleetReset");
-    var map = L.map(fleet, { scrollWheelZoom: false, zoomControl: false, zoomSnap: .25, minZoom: 4, maxZoom: 13 });
+    var map = L.map(fleet, { scrollWheelZoom: false, dragging: innerWidth > 720, zoomControl: false, zoomSnap: .25, minZoom: 4, maxZoom: 13 });
     L.control.zoom({ position: "bottomright" }).addTo(map);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(map);
     function fit(anim){ var o = { padding: innerWidth < 600 ? [24, 24] : [40, 40] }; anim ? map.flyToBounds(bounds, Object.assign(o, { duration: 1.1 })) : map.fitBounds(bounds, o); }

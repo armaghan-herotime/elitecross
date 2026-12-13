@@ -335,48 +335,46 @@ PAGES_META = {
                    "lede": "Need a new tyre, a puncture repair or help at the roadside? Call, WhatsApp or send us your details and a technician will come to you."},
 }
 
-_PH = '<span class="ph">[{}]</span>'
-CO = _PH.format("EliteCross Ltd")
-ADDR = _PH.format("registered address")
-NUM = _PH.format("company number")
+CO = "EliteCross Ltd"
+CONTACT = 'email <a href="mailto:elitecrossltd@gmail.com">elitecrossltd@gmail.com</a> or call <a href="tel:07598714730">07598 714730</a>'
 
 LEGAL = {
     "privacy-policy": {
-        "title": "Privacy Policy | EliteCross", "desc": "How EliteCross collects, uses and protects your personal information.",
+        "title": "Privacy Policy | EliteCross", "desc": "How EliteCross Ltd collects, uses and protects your personal information.",
         "crumb": "Privacy policy", "h1": ["Privacy", "policy"], "lede": "How we collect, use and look after your personal information.", "updated": "December 2026",
         "sections": [
-            ("Who we are", f"<p>This website is run by {CO}, company number {NUM}, registered at {ADDR}. We are the data controller for the personal information described here.</p><p>Questions about this policy? Email <span data-email></span> or write to us at the address above.</p>"),
-            ("What we collect", "<ul><li>Your name, phone number and email address</li><li>Your location or postcode, so we can reach you</li><li>Vehicle details such as make, model and tyre size</li><li>Messages, photos and call notes you share with us</li><li>Basic technical data from your browser, such as pages visited, if you accept analytics cookies</li></ul>"),
-            ("How we use it", "<ul><li>To respond to your enquiry and send a technician</li><li>To give you a quote and carry out the work</li><li>To take payment and keep business records</li><li>To improve our website and service, if you've agreed to analytics cookies</li></ul><p>We don't sell your information.</p>"),
-            ("Our lawful basis", "<p>We use your information to take steps at your request before a contract and to perform that contract. We keep financial records because the law requires it. Analytics cookies are only used with your consent.</p>"),
-            ("Who we share it with", f"<p>We only share information where we need to: with the technician doing your job, with service providers who host this website and handle our messages (such as WhatsApp, run by Meta), and with payment providers. {_PH.format('List any other providers here.')}</p>"),
-            ("How long we keep it", f"<p>Enquiries that don't become jobs are kept for up to {_PH.format('12 months')}. Job and payment records are kept for six years for tax purposes.</p>"),
-            ("Your rights", "<p>You can ask to see, correct or delete your information, object to how we use it, or ask us to limit its use. Contact us using the details above.</p><p>If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at <a href=\"https://ico.org.uk\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a>.</p>"),
+            ("Who we are", f"<p>This website (elitecrossltd.com) is run by {CO}, a mobile tyre fitting company working across the UK. We are the data controller for the personal information described here.</p><p>Questions about this policy? {CONTACT[0].upper() + CONTACT[1:]}.</p>"),
+            ("What we collect", "<ul><li>Your name, phone number and email address</li><li>Your location or postcode, so we can reach you</li><li>Vehicle details such as make, model and tyre size</li><li>Messages, photos and call notes you share with us</li></ul>"),
+            ("How we use it", "<ul><li>To respond to your enquiry and send a technician</li><li>To give you a quote and carry out the work</li><li>To take payment and keep business records</li></ul><p>We don't sell your information, and we don't use it for marketing unless you ask us to.</p>"),
+            ("Our lawful basis", "<p>We use your information to take steps at your request before a contract and to perform that contract. We keep financial records because the law requires it.</p>"),
+            ("Who we share it with", "<p>We only share information where we need to: with the technician doing your job, with WhatsApp (run by Meta) when you message us there, with Vercel, which hosts this website, and with our payment provider when you pay.</p>"),
+            ("How long we keep it", "<p>Enquiries that don't become jobs are deleted within 12 months. Job and payment records are kept for six years for tax purposes.</p>"),
+            ("Your rights", f"<p>You can ask to see, correct or delete your information, object to how we use it, or ask us to limit its use. To do any of these, {CONTACT}.</p><p>If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at <a href=\"https://ico.org.uk\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a>.</p>"),
             ("Cookies", "<p>See our <a href=\"../cookie-policy/\">cookie policy</a> for how we use cookies on this site.</p>"),
         ]},
     "terms-and-conditions": {
-        "title": "Terms & Conditions | EliteCross", "desc": "The terms that apply when you book mobile tyre fitting or roadside help from EliteCross.",
+        "title": "Terms & Conditions | EliteCross", "desc": "The terms that apply when you book mobile tyre fitting or roadside help from EliteCross Ltd.",
         "crumb": "Terms & conditions", "h1": ["Terms &", "conditions"], "lede": "The terms that apply when you book a job with us.", "updated": "December 2026",
         "sections": [
-            ("About these terms", f"<p>These terms apply to services provided by {CO}, company number {NUM}, registered at {ADDR}. By booking a job, you agree to them.</p>"),
+            ("About these terms", f"<p>These terms apply to services provided by {CO} (\"EliteCross\", \"we\", \"us\"). By booking a job, you agree to them. To contact us, {CONTACT}.</p>"),
             ("Quotes and prices", "<p>We'll confirm the price before any work starts. Prices depend on the tyre, the vehicle, the location and the time of the call-out. If we find something on arrival that changes the job, we'll explain and agree a new price with you before carrying on.</p>"),
             ("Bookings and arrival times", "<p>Arrival times are estimates. Traffic, weather and other jobs can affect them, and we'll keep you updated. Same-day work depends on tyre availability.</p>"),
             ("Your responsibilities", "<ul><li>Give us accurate details about your vehicle, tyre size and location</li><li>Make sure the vehicle can be reached and that we can work safely around it</li><li>Provide the locking wheel nut key if your wheels have one, or tell us it's missing</li><li>Have permission to have work done at the location</li></ul>"),
             ("Safety", "<p>Our technicians may refuse or stop work if the location is unsafe, for example on a live carriageway. They may also decline to repair a tyre that can't be repaired safely and will recommend a replacement instead.</p>"),
-            ("Cancellations", f"<p>You can cancel at any time before a technician sets off at no cost. If you cancel after they've set off, we may charge {_PH.format('a call-out fee')}.</p>"),
-            ("Payment", f"<p>Payment is due when the work is finished, unless we've agreed otherwise in writing. We accept {_PH.format('card, bank transfer')}.</p>"),
-            ("Guarantee and liability", f"<p>We stand behind our workmanship. Tell us about any problem with our work within {_PH.format('30 days')} and we'll put it right. Tyres also carry the manufacturer's warranty. Nothing in these terms limits your rights under the Consumer Rights Act 2015.</p>"),
+            ("Cancellations", "<p>You can cancel at no cost before a technician sets off. If you cancel after they've set off, we may charge a call-out fee to cover their travel. We'll tell you the amount when you book.</p>"),
+            ("Payment", "<p>Payment is due when the work is finished, unless we've agreed otherwise in writing. We'll confirm how you can pay when you book.</p>"),
+            ("Our work and your rights", "<p>We stand behind our workmanship. If there's a problem with our work, tell us as soon as possible and we'll put it right. Tyres also carry the manufacturer's warranty. Nothing in these terms limits your rights under the Consumer Rights Act 2015.</p>"),
             ("Law", "<p>These terms are governed by the law of England and Wales. If you live in Scotland or Northern Ireland, you can also bring proceedings in your local courts.</p>"),
         ]},
     "cookie-policy": {
         "title": "Cookie Policy | EliteCross", "desc": "Which cookies the EliteCross website uses and how to control them.",
         "crumb": "Cookie policy", "h1": ["Cookie", "policy"], "lede": "Which cookies this site uses and how you can control them.", "updated": "December 2026",
         "sections": [
-            ("What cookies are", "<p>Cookies are small files a website saves in your browser. Some are needed for the site to work. Others help us understand how the site is used.</p>"),
-            ("Essential cookies", "<p>We save your cookie choice in your browser (as <code>ec-cookies</code>) so we don't ask you again on every page. This is needed for the site to work and is always on.</p>"),
-            ("Analytics cookies", f"<p>With your permission, we'd use analytics cookies to see which pages are useful and improve the site. {_PH.format('Name the analytics tool here, for example Google Analytics, once one is added.')} They're only set if you choose Accept.</p>"),
+            ("What cookies are", "<p>Cookies are small files a website saves in your browser. Some are needed for the site to work. Others help a business understand how its site is used.</p>"),
+            ("Essential storage", "<p>We save your cookie choice in your browser (as <code>ec-cookies</code>) so we don't ask you again on every page. This is needed for the site to work and is always on.</p>"),
+            ("Analytics cookies", "<p>We don't currently use analytics cookies. If we add them in future, they'll only be set if you choose Accept on the cookie banner.</p>"),
             ("Third-party content", "<p>Our coverage map loads map images from OpenStreetMap, and our fonts load from Google Fonts. These services can see your IP address when they send the content. WhatsApp links open WhatsApp, which has its own privacy policy.</p>"),
             ("Changing your choice", "<p>You can clear cookies and site data in your browser settings at any time. The next time you visit, we'll ask again.</p>"),
-            ("Contact", "<p>Questions? Email <span data-email></span>.</p>"),
+            ("Contact", f"<p>Questions? {CONTACT[0].upper() + CONTACT[1:]}.</p>"),
         ]},
 }

@@ -22,7 +22,7 @@ def nav_html(p):
     cty = "".join(f'<a href="{p}{c["slug"]}/" style="--i:{i}">{e(c["name"])}</a>' for i, c in enumerate(CITIES))
     return f'''<header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="{home}" class="brand" aria-label="EliteCross home"><img src="{p}../shared/elitecross-logo.png" alt="EliteCross Mobile Tyre Fitting logo" width="62" height="62"><b>Elite<i>Cross</i></b></a>
+    <a href="{home}" class="brand" aria-label="EliteCross home"><img src="{p}../shared/logo-128.webp" alt="EliteCross Mobile Tyre Fitting logo" width="62" height="62"><b>Elite<i>Cross</i></b></a>
     <nav class="nav" aria-label="Main">
       <a href="{home}">Home</a>
       <div class="dd"><a href="{p}our-services/">Services</a><div class="dd-menu">{svc}<a class="all" href="{p}our-services/">All 16 services</a></div></div>
@@ -50,7 +50,7 @@ def footer_html(p):
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="{home}" class="brand"><img src="{p}../shared/elitecross-logo.png" alt="EliteCross" width="56" height="56" loading="lazy"><b>Elite<i>Cross</i></b></a>
+        <a href="{home}" class="brand"><img src="{p}../shared/logo-128.webp" alt="EliteCross" width="56" height="56" loading="lazy"><b>Elite<i>Cross</i></b></a>
         <p style="color:var(--mut);font-size:15px;max-width:320px">Nationwide mobile tyre fitting and emergency roadside tyre help, 24 hours a day, 7 days a week.</p>
         <ul style="margin-top:18px"><li><a data-tel href="#" data-phone></a></li><li><a data-wa href="#">WhatsApp</a></li><li><a data-email href="#"></a></li></ul>
       </div>
@@ -373,7 +373,7 @@ def about():
     a = ABOUT
     body = hero([("About us", None)], a["h1"], a["lede"], pills=[("pin", "Nationwide UK"), ("clock", "Open 24/7"), ("tag", "No hidden charges")])
     body += sec(f'''<div class="about"><div data-reveal><span class="eyebrow">Our story</span><h2 style="margin:14px 0 26px">No garage. <em>No waiting.</em></h2>{"".join(f"<p>{x}</p>" for x in a["story"])}</div>
-<div class="about-visual" data-reveal style="--i:2"><img src="../../shared/elitecross-logo.png" alt="" width="460" height="460" loading="lazy"></div></div>''')
+<div class="about-visual" data-reveal style="--i:2"><img src="../../shared/logo-480.webp" alt="" width="460" height="460" loading="lazy"></div></div>''')
     body += sec(split("Our promise", "Every job, every time", a["promise_intro"], plate("What you can count on", a["promise"]), rev=True, em="every time"), "carbon")
     body += sec(head("Tyres we fit", "For every vehicle and budget", "From everyday car tyres to vans, SUVs and EVs. Supplied and fitted wherever you are, subject to availability.", em="every vehicle") +
                 tiles([{"href": "../contact-us/#quote", "icon": i, "title": t, "text": d, "go": "Get a quote"} for i, t, d in a["ranges"]], four=True))
@@ -419,7 +419,7 @@ def legal(key):
     prose = "".join(f'<h2 id="s{i}">{e(h)}</h2>{b}' for i, (h, b) in enumerate(L["sections"]))
     body = hero([(L["crumb"], None)], L["h1"], L["lede"])
     body += sec(f'''<div class="legal-grid"><nav class="toc" aria-label="On this page">{toc}</nav>
-<article class="prose"><p class="legal-note">Last updated: {L["updated"]}. This is a template for the EliteCross pitch. Text in <span class="ph">highlighted brackets</span> needs EliteCross's real details, and the whole page should be checked by someone qualified before the site goes live.</p>{prose}</article></div>''')
+<article class="prose"><p class="legal-note">Last updated: {L["updated"]}. EliteCross Ltd · <a href="mailto:elitecrossltd@gmail.com">elitecrossltd@gmail.com</a> · <a href="tel:07598714730">07598 714730</a></p>{prose}</article></div>''')
     return page(key, L["title"], L["desc"], body)
 
 

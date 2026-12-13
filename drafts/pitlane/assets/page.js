@@ -23,7 +23,7 @@
       speed += (8 + Math.min(dy, 120) * .9 - speed) * .06;
       off = (off + speed) % 230;
       if (y < innerHeight * 1.2) road.style.setProperty("--off", off.toFixed(1) + "px");
-      if (!E.reduced) requestAnimationFrame(drive);
+      if (!E.reduced && innerWidth > 720) requestAnimationFrame(drive);
     })();
   }
 
