@@ -766,3 +766,57 @@ footer .fcols{grid-template-columns:1fr 1fr;column-gap:18px}
 /* gold gradient text: give the slanted letters room so their right edge isn't clipped, on every wrapped line */
 h1 .gold,h2 em,h3 em{padding:0 .16em .06em .04em;margin:0 -.12em -.06em -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero h1 .ln{padding-top:.04em}
+
+/* ===== every call / WhatsApp button matches the floating ones ===== */
+.pill{position:relative;display:inline-flex;align-items:center;gap:12px;height:64px;padding:0 26px 0 7px;border-radius:999px;font:800 22px/1 var(--head);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
+.pill:hover{transform:translateY(-3px) scale(1.03)}
+.pill-call{background:var(--gold-grad);color:#0b0b0b}
+.pill-wa{background:#1fae55;color:#fff}
+.pill .pi{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;animation:icoFlash 1.2s ease-in-out infinite}
+.pill-call .pi{background:#0b0b0b;color:var(--gold-hi)}
+.pill-wa .pi{background:#fff;color:#1fae55;animation-delay:.6s}
+.pill-call .pi svg{width:26px;height:26px}
+.pill-wa .pi svg{width:30px;height:30px}
+.pill b{display:flex;flex-direction:column;line-height:1}
+.pill b small{font:700 11px/1 var(--body);letter-spacing:.14em;opacity:.8;margin-bottom:4px}
+.pill::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:ring 2.2s ease-out infinite}
+.pill-wa::before{animation:ringG 2.2s .6s ease-out infinite}
+.pill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;pointer-events:none;animation:pillFlash 1.2s ease-in-out infinite}
+.pill-wa::after{animation-delay:.6s}
+.pill.sm{height:44px;padding:0 18px 0 5px;gap:8px;font-size:16px}
+.pill.sm .pi{width:34px;height:34px}
+.pill.sm .pi svg{width:18px;height:18px}
+.hdr-pill{height:52px;font-size:19px;padding-right:20px}
+.hdr-pill .pi{width:40px;height:40px}
+.hdr-pill .pi svg{width:20px;height:20px}
+.menu-pill{margin-top:24px;align-self:flex-start;font-size:20px;border:0}
+.mnav a.pill{font:800 20px/1 var(--head);letter-spacing:.05em;border:0;padding:0 26px 0 7px;opacity:1;transform:none}
+.done .pill{margin:0 auto}
+.final .ctas .pill{height:72px;font-size:24px}
+.final .ctas .pill .pi{width:56px;height:56px}
+.back .ctas .btn{flex:1}
+@media(max-width:720px){
+  .pill,.pill::before,.pill::after,.pill .pi{animation:none!important}
+  .pill::after{display:none}
+  .pill:hover{transform:none}
+  .hero .ctas .pill{width:100%;justify-content:center;height:58px;font-size:19px;padding:0 16px 0 5px}
+  .hero .ctas .pill .pi{width:44px;height:44px}
+  .hero .ctas .pill-call{grid-column:1/-1;height:62px;font-size:22px}
+  .hero .ctas .pill-wa:nth-last-child(2){font-size:16px}
+  .hero .ctas .pill-wa:nth-last-child(2) small{display:none}
+  .final .ctas .pill{width:100%;justify-content:center;height:62px;font-size:21px}
+  .final .ctas .pill .pi{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){.pill,.pill *,.pill::before,.pill::after{animation:none!important}}
+.hero .ctas .btn{--h:64px}
+@media(max-width:1080px){.hdr .hdr-pill{display:none}}
+@media(max-width:720px){
+  .hero .ctas .btn{--h:58px}
+  .hero .ctas .pill-wa:last-child{grid-column:1/-1;font-size:19px}
+}
+@media(max-width:720px){.final .ctas{justify-content:stretch}}
+/* tagline under the EliteCross name */
+.brand .bt{display:flex;flex-direction:column;gap:5px}
+.brand .bt small{display:flex;align-items:center;gap:6px;font:700 10px/1 var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.brand .bt small::before{content:"";width:10px;height:1.5px;background:var(--gold)}
+@media(max-width:720px){.brand .bt{gap:4px}.brand .bt small{font-size:8.5px;letter-spacing:.24em}.brand .bt small::before{width:7px}}

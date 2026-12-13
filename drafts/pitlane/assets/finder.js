@@ -9,7 +9,7 @@ window.ECFinder = function(quoteHref){
     var n = String(i + 1).padStart(2, "0");
     return '<article class="svc" tabindex="0" data-cat="' + s.cat + '" data-text="' + E.esc((s.title + " " + s.short + " " + s.long).toLowerCase()) + '" aria-label="' + E.esc(s.title) + '"><div class="flip">' +
       '<div class="face front spot"><span class="num" aria-hidden="true">' + n + '</span>' + (window.ECArt && ECArt[s.id] ? '<div class="art" aria-hidden="true">' + ECArt[s.id] + '</div>' : '<div class="ico">' + E.icon(s.icon) + '</div>') + '<span class="tag">' + E.cats[s.cat] + "</span><h3>" + E.esc(s.title) + "</h3><p>" + E.esc(s.short) + '</p><span class="hint">Details ' + E.icon("arrow") + "</span></div>" +
-      '<div class="face back spot"><h3>' + E.esc(s.title) + "</h3><p>" + E.esc(s.long) + "</p><ul>" + s.points.map(function(p){ return "<li>" + E.icon("check") + E.esc(p) + "</li>"; }).join("") + '</ul><div class="ctas"><a class="btn btn-gold" href="' + quoteHref + '">Quote</a><a class="btn btn-ghost" data-tel href="#">Call</a></div></div>' +
+      '<div class="face back spot"><h3>' + E.esc(s.title) + "</h3><p>" + E.esc(s.long) + "</p><ul>" + s.points.map(function(p){ return "<li>" + E.icon("check") + E.esc(p) + "</li>"; }).join("") + '</ul><div class="ctas"><a class="btn btn-gold" href="' + quoteHref + '">Quote</a><a class="pill pill-call sm" data-tel href="#"><span class="pi">' + E.icon("phone") + '</span><b>Call</b></a></div></div>' +
       "</div></article>";
   }).join("");
   var cards = [].slice.call(grid.querySelectorAll(".svc"));

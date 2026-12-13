@@ -22,14 +22,14 @@ def nav_html(p):
     cty = "".join(f'<a href="{p}{c["slug"]}/" style="--i:{i}">{e(c["name"])}</a>' for i, c in enumerate(CITIES))
     return f'''<header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="{home}" class="brand" aria-label="EliteCross home"><img src="{p}../shared/logo-128.webp" alt="EliteCross Mobile Tyre Fitting logo" width="62" height="62"><b>Elite<i>Cross</i></b></a>
+    <a href="{home}" class="brand" aria-label="EliteCross home"><img src="{p}../shared/logo-128.webp" alt="EliteCross Mobile Tyre Fitting logo" width="62" height="62"><span class="bt"><b>Elite<i>Cross</i></b><small>Mobile Tyre Fitting</small></span></a>
     <nav class="nav" aria-label="Main">
       <a href="{home}">Home</a>
       <div class="dd"><a href="{p}our-services/">Services</a><div class="dd-menu">{svc}<a class="all" href="{p}our-services/">All 16 services</a></div></div>
       <div class="dd"><a href="{p}areas-we-cover/">Areas</a><div class="dd-menu cols">{cty}<a class="all" href="{p}areas-we-cover/">Every area we cover</a></div></div>
       <a href="{p}about-us/">About</a><a href="{p}contact-us/">Contact</a>
     </nav>
-    <a class="btn btn-gold" data-tel href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-phone></span></a>
+    <a class="pill pill-call hdr-pill" data-tel href="#"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b><span data-phone></span></b></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -38,7 +38,7 @@ def nav_html(p):
   <details><summary>Services</summary>{svc}<a href="{p}our-services/">All services</a></details>
   <details><summary>Areas</summary>{cty}<a href="{p}areas-we-cover/">Every area</a></details>
   <a href="{p}about-us/">About</a><a href="{p}contact-us/">Contact</a>
-  <a class="btn btn-gold" data-tel href="#">Call <span data-phone></span></a>
+  <a class="pill pill-call menu-pill" data-tel href="#"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b><small>Call 24/7</small><span data-phone></span></b></a>
 </nav>'''
 
 
@@ -50,7 +50,7 @@ def footer_html(p):
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="{home}" class="brand"><img src="{p}../shared/logo-128.webp" alt="EliteCross" width="56" height="56" loading="lazy"><b>Elite<i>Cross</i></b></a>
+        <a href="{home}" class="brand"><img src="{p}../shared/logo-128.webp" alt="EliteCross" width="56" height="56" loading="lazy"><span class="bt"><b>Elite<i>Cross</i></b><small>Mobile Tyre Fitting</small></span></a>
         <p style="color:var(--mut);font-size:15px;max-width:320px">Nationwide mobile tyre fitting and emergency roadside tyre help, 24 hours a day, 7 days a week.</p>
         <ul style="margin-top:18px"><li><a data-tel href="#" data-phone></a></li><li><a data-wa href="#">WhatsApp</a></li><li><a data-email href="#"></a></li></ul>
       </div>
@@ -134,8 +134,8 @@ def hero(crumbs, lines, lede, card=None, pills=(), gold=1):
       <h1>{h1}</h1>
       <p class="lede">{lede}</p>
       <div class="ctas">
-        <a class="btn btn-gold" data-tel href="#"><span><small>Call 24/7</small><span data-phone></span></span></a>
-        <a class="btn btn-wa" data-wa href="#"><span data-wa-ic></span>WhatsApp us</a>
+        <a class="pill pill-call" data-tel href="#"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b><small>Call 24/7</small><span data-phone></span></b></a>
+        <a class="pill pill-wa" data-wa href="#"><span class="pi"><span data-wa-ic></span></span><b><small>WhatsApp 24/7</small><span data-phone></span></b></a>
       </div>
       {pl}
     </div>
@@ -161,7 +161,7 @@ def lead_card(page_name, issue="", title="Get a fitter out", sub="Tell us what's
           <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div>
           <h2>Nearly there</h2>
           <p>Tap below to send your details on WhatsApp. Or call us now on <span data-phone></span>.</p>
-          <a class="btn btn-wa" data-send href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="pill pill-wa" data-send href="#" target="_blank" rel="noopener"><span class="pi"><span data-wa-ic></span></span><b><small>Tap to send</small>Send on WhatsApp</b></a>
         </div>
       </div>
       <div class="badge-247" aria-hidden="true">24/7<small>Call-out</small></div>
@@ -256,8 +256,8 @@ def final(h="Stuck", em="right now?", p="Call or message us any hour of the day.
     <h2>{e(h)} <em>{e(em)}</em></h2>
     <p>{e(p)}</p>
     <div class="ctas">
-      <a class="btn btn-gold" data-tel href="#"><span><small>Call 24/7</small><span data-phone></span></span></a>
-      <a class="btn btn-wa" data-wa href="#">WhatsApp</a>
+      <a class="pill pill-call" data-tel href="#"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b><small>Call 24/7</small><span data-phone></span></b></a>
+      <a class="pill pill-wa" data-wa href="#"><span class="pi"><span data-wa-ic></span></span><b><small>WhatsApp 24/7</small><span data-phone></span></b></a>
     </div>
   </div>
   <div class="flag b" aria-hidden="true"></div>
@@ -401,7 +401,7 @@ def contact():
     <div class="field full"><label>Anything else?<textarea name="Message" rows="4" placeholder="Vehicle, location details, best time to call…"></textarea></label></div>
     <button class="btn btn-gold">Send my details</button>
   </form>
-  <div class="done" hidden><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><h2>Nearly there</h2><p>Tap below to send your details on WhatsApp. Need us right now? Call <span data-phone></span>.</p><a class="btn btn-wa" data-send href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+  <div class="done" hidden><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><h2>Nearly there</h2><p>Tap below to send your details on WhatsApp. Need us right now? Call <span data-phone></span>.</p><a class="pill pill-wa" data-send href="#" target="_blank" rel="noopener"><span class="pi"><span data-wa-ic></span></span><b><small>Tap to send</small>Send on WhatsApp</b></a></div>
 </div></div>'''
     body = hero([("Contact", None)], ["Get in touch.", "We're here 24/7"], m["lede"], pills=[("clock", "Open 24 hours, 7 days"), ("pin", "Nationwide cover"), ("tag", "No hidden charges")])
     body += sec(head("Talk to a real person", "Any time, any way", "For the fastest help, call. For quotes and bookings, WhatsApp, email or the form below work just as well.", em="any way") + tiles(cards, four=True))
