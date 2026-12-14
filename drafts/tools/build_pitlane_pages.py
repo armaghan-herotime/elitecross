@@ -424,11 +424,38 @@ def legal(key):
     return page(key, L["title"], L["desc"], body)
 
 
+# contact details come from shared/data.js so there is one place to change them
+_DATA = open(os.path.join(HERE, "..", "shared", "data.js"), encoding="utf-8").read()
+C = {k: re.search(k + r': "([^"]+)"', _DATA).group(1) for k in ("phone", "tel", "whatsapp", "email")}
+WA_URL = "https://wa.me/" + C["whatsapp"] + "?text=" + "Hi%20EliteCross%2C%20I%20need%20a%20mobile%20tyre%20fitter."
+
+
+def bake(html_text):
+    """Write the phone number, email, call/WhatsApp links and counter values into the HTML itself,
+    so they show without JavaScript (search engines, link previews, page readers)."""
+    def tag(m):
+        t = m.group(0)
+        if "data-tel" in t:
+            t = t.replace('href="#"', f'href="tel:{C["tel"]}"')
+        if re.search(r"\bdata-wa\b", t):
+            t = t.replace('href="#"', f'href="{WA_URL}"')
+            if "target=" not in t:
+                t = t[:-1] + ' target="_blank" rel="noopener">'
+        if "data-mail" in t or ("data-email" in t and t.startswith("<a")):
+            t = t.replace('href="#"', f'href="mailto:{C["email"]}"')
+        return t
+    html_text = re.sub(r"<a\b[^>]*>", tag, html_text)
+    html_text = re.sub(r"(<[a-z]+\b[^>]*\bdata-phone\b[^>]*>)(</)", lambda m: m.group(1) + C["phone"] + m.group(2), html_text)
+    html_text = re.sub(r"(<[a-z]+\b[^>]*\bdata-email\b[^>]*>)(</)", lambda m: m.group(1) + C["email"] + m.group(2), html_text)
+    html_text = re.sub(r'(data-count="(\d+)">)0<', lambda m: m.group(1) + m.group(2) + "<", html_text)
+    return html_text
+
+
 def write(slug, content):
     d = os.path.join(ROOT, slug)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(content)
+        f.write(bake(content))
 
 
 def patch_home():
@@ -436,7 +463,7 @@ def patch_home():
     s = open(path, encoding="utf-8").read()
     s = re.sub(r'<header class="hdr".*?</nav>\n(?=\n<main)', lambda m: nav_html("") + "\n", s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", lambda m: footer_html(""), s, count=1, flags=re.S)
-    open(path, "w", encoding="utf-8", newline="\n").write(s)
+    open(path, "w", encoding="utf-8", newline="\n").write(bake(s))
 
 
 if __name__ == "__main__":
