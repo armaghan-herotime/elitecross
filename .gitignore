@@ -5,3 +5,5 @@ elitecross-site/
 # editor / tool settings
 .claude/
 __pycache__/
+ionos-upload/
+elitecross-ionos.zip
