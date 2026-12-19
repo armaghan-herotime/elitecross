@@ -465,9 +465,24 @@ def _fallbacks():
 FALLBACK = _fallbacks()
 
 
+def _asset_version():
+    import hashlib
+    h = hashlib.md5()
+    for d in (os.path.join(ROOT, "assets"), os.path.join(ROOT, "..", "shared")):
+        for f in sorted(os.listdir(d)):
+            if f.endswith((".css", ".js")):
+                h.update(open(os.path.join(d, f), "rb").read())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _asset_version()
+
+
 def bake(html_text, p="../"):
     """Write the phone number, email, call/WhatsApp links, counters and the script-built sections into the HTML,
     so they show without JavaScript (search engines, link previews, page readers)."""
+    # cache-busting: ?v=<hash of all css/js> so browsers fetch new files after every change
+    html_text = re.sub(r'((?:href|src)="(?!https?:)[^"]+\.(?:css|js))(?:\?v=\w+)?"', lambda m: f'{m.group(1)}?v={ASSET_V}"', html_text)
     def tag(m):
         t = m.group(0)
         if "data-tel" in t:
