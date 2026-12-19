@@ -4,7 +4,7 @@ HTML is allowed inside paragraph and answer strings.
 
 SERVICES = [
     {
-        "slug": "mobile-tyre-fitting", "art": "doorstep", "nav": "Mobile tyre fitting", "icon": "home", "tag": "Tyre fitting", "issue": "New tyres fitted",
+        "slug": "mobile-tyre-fitting", "kicker": "24/7 mobile tyre fitting near you", "art": "doorstep", "nav": "Mobile tyre fitting", "icon": "home", "tag": "Tyre fitting", "issue": "New tyres fitted",
         "title": "Mobile Tyre Fitting | Fitted at Home, Work or Roadside | EliteCross",
         "desc": "New tyres supplied and fitted wherever your car is parked. 24/7 mobile tyre fitting across the UK from EliteCross.",
         "h1": ["New tyres,", "fitted where", "you're parked"],
@@ -31,7 +31,7 @@ SERVICES = [
                 ("Can you fit tyres the same day?", "Often, yes. It depends on stock of your tyre size and where our technicians are. Call and we'll tell you honestly what's possible.")],
     },
     {
-        "slug": "mobile-tyre-fitter", "art": "tech", "nav": "Mobile tyre fitter", "icon": "wrench", "tag": "Tyre fitting", "issue": "New tyres fitted",
+        "slug": "mobile-tyre-fitter", "kicker": "Mobile tyre fitter near you", "art": "tech", "nav": "Mobile tyre fitter", "icon": "wrench", "tag": "Tyre fitting", "issue": "New tyres fitted",
         "title": "Mobile Tyre Fitter Near You | 24/7 | EliteCross",
         "desc": "A trained mobile tyre fitter and fully kitted van, sent to your home, workplace or roadside. Call EliteCross 24/7.",
         "h1": ["A tyre fitter", "who comes", "to you"],
@@ -57,7 +57,7 @@ SERVICES = [
                 ("Do you work evenings and weekends?", "Yes. We answer 24 hours a day, 7 days a week, including bank holidays.")],
     },
     {
-        "slug": "mobile-puncture-repair", "art": "puncture", "nav": "Puncture repair", "icon": "patch", "tag": "Repairs", "issue": "Flat or puncture",
+        "slug": "mobile-puncture-repair", "kicker": "Mobile puncture repair", "art": "puncture", "nav": "Puncture repair", "icon": "patch", "tag": "Repairs", "issue": "Flat or puncture",
         "title": "Mobile Puncture Repair | Roadside Tyre Repair 24/7 | EliteCross",
         "desc": "Puncture repaired at your home, work or roadside. We inspect first and only repair when it's safe. EliteCross mobile puncture repair, 24/7.",
         "h1": ["Puncture?", "Repaired where", "you are"],
@@ -83,7 +83,7 @@ SERVICES = [
                 ("How long does a repair take?", "Once we're with you, a typical repair is usually done in well under an hour.")],
     },
     {
-        "slug": "mobile-tyre-replacement", "art": "emergency", "nav": "Emergency tyre replacement", "icon": "bolt", "tag": "Emergency", "issue": "Blowout",
+        "slug": "mobile-tyre-replacement", "kicker": "24 hour emergency tyre replacement", "art": "emergency", "nav": "Emergency tyre replacement", "icon": "bolt", "tag": "Emergency", "issue": "Blowout",
         "title": "Emergency Tyre Replacement 24/7 | Mobile Call-Out | EliteCross",
         "desc": "Blowout or flat you can't drive on? EliteCross sends a mobile technician with a replacement tyre, day or night, anywhere in the UK.",
         "h1": ["Blowout?", "Replacement", "on its way"],
@@ -109,7 +109,7 @@ SERVICES = [
                 ("Can I use my space-saver spare instead?", "A space-saver will usually get you home slowly, typically up to 50 mph. We can replace the damaged tyre at home afterwards.")],
     },
     {
-        "slug": "locking-wheel-nut-removal", "art": "locknut", "nav": "Locking wheel nut removal", "icon": "lock", "tag": "Specialist", "issue": "Locking nut problem",
+        "slug": "locking-wheel-nut-removal", "kicker": "Locking wheel nut removal", "art": "locknut", "nav": "Locking wheel nut removal", "icon": "lock", "tag": "Specialist", "issue": "Locking nut problem",
         "title": "Locking Wheel Nut Removal | Lost Key | Mobile 24/7 | EliteCross",
         "desc": "Lost or broken locking wheel nut key? EliteCross removes locking nuts at your location with specialist tools, then fits standard nuts if you need them.",
         "h1": ["Lost the", "locking nut", "key?"],
@@ -134,7 +134,7 @@ SERVICES = [
                 ("Do you remove locking nuts on vans?", "Yes, on vans and light commercials as well as cars.")],
     },
     {
-        "slug": "tesla-and-electric-vehicle-tyre-fitting", "art": "ev", "nav": "Tesla & EV tyres", "icon": "plug", "tag": "Vehicles", "issue": "EV or Tesla tyres",
+        "slug": "tesla-and-electric-vehicle-tyre-fitting", "kicker": "Tesla & electric vehicle tyre fitting", "art": "ev", "nav": "Tesla & EV tyres", "icon": "plug", "tag": "Vehicles", "issue": "EV or Tesla tyres",
         "title": "Tesla & Electric Vehicle Tyre Fitting | Mobile | EliteCross",
         "desc": "Mobile tyre fitting for Tesla and electric vehicles. EV-suitable tyres, correct lifting points and careful fitting at your home or work.",
         "h1": ["Tesla & EV", "tyres, fitted", "with care"],
@@ -336,14 +336,14 @@ PAGES_META = {
 }
 
 CO = "EliteCross Ltd"
-CONTACT = 'email <a href="mailto:elitecrossltd@gmail.com">elitecrossltd@gmail.com</a> or call <a href="tel:07598714730">07598 714730</a>'
+CONTACT = 'email <a data-email href="#"></a> or call <a data-tel href="#" data-phone></a>'
 
 LEGAL = {
     "privacy-policy": {
         "title": "Privacy Policy | EliteCross", "desc": "How EliteCross Ltd collects, uses and protects your personal information.",
         "crumb": "Privacy policy", "h1": ["Privacy", "policy"], "lede": "How we collect, use and look after your personal information.", "updated": "December 2026",
         "sections": [
-            ("Who we are", f"<p>This website (elitecrossltd.com) is run by {CO}, a mobile tyre fitting company working across the UK. We are the data controller for the personal information described here.</p><p>Questions about this policy? {CONTACT[0].upper() + CONTACT[1:]}.</p>"),
+            ("Who we are", f"<p>This website (elitecrossmobiletyre.co.uk) is run by {CO}, a mobile tyre fitting company working across the UK. We are the data controller for the personal information described here.</p><p>Questions about this policy? {CONTACT[0].upper() + CONTACT[1:]}.</p>"),
             ("What we collect", "<ul><li>Your name, phone number and email address</li><li>Your location or postcode, so we can reach you</li><li>Vehicle details such as make, model and tyre size</li><li>Messages, photos and call notes you share with us</li></ul>"),
             ("How we use it", "<ul><li>To respond to your enquiry and send a technician</li><li>To give you a quote and carry out the work</li><li>To take payment and keep business records</li></ul><p>We don't sell your information, and we don't use it for marketing unless you ask us to.</p>"),
             ("Our lawful basis", "<p>We use your information to take steps at your request before a contract and to perform that contract. We keep financial records because the law requires it.</p>"),

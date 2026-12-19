@@ -1,11 +1,11 @@
 /* EliteCross shared content + small helpers used by every draft. Edit contact details here once. */
 window.EC = (function () {
   var contact = {
-    phone: "07598 714730",
-    tel: "07598714730",
-    whatsapp: "447598714730",
+    phone: "0330 520 4581",
+    tel: "03305204581",
+    whatsapp: "443305204581",
     email: "elitecrossltd@gmail.com",
-    web: "elitecrossltd.com",
+    web: "elitecrossmobiletyre.co.uk",
   };
   contact.wa = "https://wa.me/" + contact.whatsapp + "?text=" + encodeURIComponent("Hi EliteCross, I need a mobile tyre fitter.");
 

@@ -10,6 +10,10 @@ import html, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from pitlane_content import SERVICES, CITIES, REGIONS, LEGAL, ABOUT, PAGES_META  # noqa: E402
+import seo  # noqa: E402
+
+# facts collected while a page is built (breadcrumb, FAQ, service) for its structured data
+_CTX = {}
 
 ROOT = os.path.join(HERE, "..", "pitlane")
 e = html.escape
@@ -75,17 +79,22 @@ FAB = '''<div class="fab"><a class="fab-wa" data-wa href="#" aria-label="WhatsAp
 </div>'''
 
 
-def page(slug, title, desc, body, scripts=()):
-    p = "../"
+def page(slug, title, desc, body, scripts=(), p="../", noindex=False):
+    ctx, _CTX_copy = dict(_CTX), _CTX.clear()
+    if slug in seo.META:
+        title, desc = seo.META[slug]
+    elif ctx.get("area"):
+        title, desc = seo.city_meta(ctx["area"])
+    desc = seo.with_phone(desc)
+    schema = seo.graph(slug, title, desc, crumbs=ctx.get("crumbs"), faqs=ctx.get("faq"), service=ctx.get("service"),
+                       area=ctx.get("area"), cities=[c["name"] for c in CITIES])
     extra = "".join(f'<script src="{p}assets/{s}"></script>\n' for s in scripts)
     return f'''<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-<link rel="icon" href="{p}../shared/favicon.png">
+{seo.head_tags(slug, title, desc, p, schema, noindex)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=DotGothic16&family=Saira+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/site.css">
@@ -118,9 +127,10 @@ def ic(name):
     return f'<span data-ic="{name}"></span>'
 
 
-def hero(crumbs, lines, lede, card=None, pills=(), gold=1):
+def hero(crumbs, lines, lede, card=None, pills=(), gold=1, kicker=None):
+    _CTX["crumbs"] = crumbs
     cr = '<a href="../">Home</a>' + "".join(f'<span><a href="{h}">{e(t)}</a></span>' if h else f"<span>{e(t)}</span>" for t, h in crumbs)
-    h1 = "".join(f'<span class="ln"><span{" class=\"gold\"" if i == gold else ""}>{e(l)}</span></span>' for i, l in enumerate(lines))
+    h1 = (f'<span class="kick">{e(kicker)}</span>' if kicker else "") + "".join(f'<span class="ln"><span{" class=\"gold\"" if i == gold else ""}>{e(l)}</span></span>' for i, l in enumerate(lines))
     pl = f'<div class="pills">{"".join(f"<span>{ic(i)}{e(t)}</span>" for i, t in pills)}</div>' if pills else ""
     right = card or ""
     return f'''<section class="hero phero">
@@ -218,6 +228,7 @@ def tiles(items, four=False):
 
 
 def faq(items):
+    _CTX["faq"] = list(items)
     return '<div class="faq" data-reveal>' + "".join(f'<details><summary>{e(q)}<i aria-hidden="true"></i></summary><div class="a"><p>{a}</p></div></details>' for q, a in items) + "</div>"
 
 
@@ -296,7 +307,8 @@ def safety_block():
 # ---------- pages ----------
 def service_page(s):
     body = hero([("Services", "../our-services/"), (s["nav"], None)], s["h1"], s["lede"],
-                lead_card(s["nav"], s["issue"]), pills=[("check", x) for x in s["pills"]])
+                lead_card(s["nav"], s["issue"]), pills=[("check", x) for x in s["pills"]], kicker=s["kicker"])
+    _CTX["service"] = {"name": s["nav"], "type": s["kicker"]}
     body += sec(split(s["intro"]["eyebrow"], s["intro"]["h2"], s["intro"]["paras"], plate(s["intro"]["plate"], s["intro"]["points"]), em=s["intro"].get("em")))
     if s.get("special") == "tsize":
         body += sec(f'''{head("Read your tyre", "Find your tyre size in 10 seconds", "It's printed on the side of every tyre. Hover or tap each part of the code to see what it means.", em="10 seconds")}
@@ -322,9 +334,11 @@ def service_page(s):
 
 def city_page(c):
     name = c["name"]
+    _CTX["area"] = name
+    _CTX["service"] = {"name": f"Mobile tyre fitting in {name}", "type": "Mobile tyre fitting"}
     body = hero([("Areas", "../areas-we-cover/"), (name, None)], ["Mobile tyre fitting", f"in {name}"], c["lede"],
                 lead_card(f"{name} page", title=f"Fitter to you in {name}", sub="Send your details and we'll confirm on WhatsApp."),
-                pills=[("clock", "Open 24/7"), ("pin", f"All of {name}"), ("home", "Home, work or roadside")])
+                pills=[("clock", "Open 24/7"), ("pin", f"All of {name}"), ("home", "Home, work or roadside")], kicker=f"24/7 mobile tyre fitter near you in {name}")
     body += sec(split(f"Local to {name}", c["h2"], c["paras"],
                       plate(f"Roads we cover around {name}", [(x, y) for x, y in c["road_notes"]], mways(c["roads"])), em=c.get("em")))
     body += sec(head(f"Services in {name}", f"Every tyre job, done in {name}", "Each service is carried out at your location by our mobile technicians.", em=f"done in {name}") + svc_tiles(city=name), "carbon")
@@ -340,7 +354,7 @@ def city_page(c):
 
 def our_services():
     m = PAGES_META["our-services"]
-    body = hero([("Services", None)], ["Every tyre service,", "delivered to you"], m["lede"], pills=[("check", "16 mobile services"), ("clock", "Open 24/7"), ("pin", "Nationwide"), ("tag", "No hidden charges")])
+    body = hero([("Services", None)], ["Every tyre service,", "delivered to you"], m["lede"], kicker="Mobile tyre services across the UK", pills=[("check", "16 mobile services"), ("clock", "Open 24/7"), ("pin", "Nationwide"), ("tag", "No hidden charges")])
     body += sec(f'''{head("Find your service", "Sixteen ways we keep you moving", "Filter by type or search for what you need. Hover a card to flip it for the details.", em="keep you moving")}
 <div class="tools" data-reveal style="--i:1"><div id="fchips" style="display:flex;gap:8px;flex-wrap:wrap"></div><label class="find"><span id="findIc" style="display:contents"></span><input id="q" type="search" placeholder="Search services…" aria-label="Search services"></label></div>
 <div class="sgrid" id="sgrid"></div><p class="empty" id="empty">No service matches that. Call us and we'll sort it anyway.</p>''', sid="services")
@@ -356,7 +370,7 @@ def areas():
     m = PAGES_META["areas-we-cover"]
     city_links = {c["name"]: f'../{c["slug"]}/' for c in CITIES}
     regs = "".join(f'<div class="region" data-reveal style="--i:{i % 3}"><h3>{e(r)} <em>{len(towns)} areas</em></h3>{chips([(t, city_links[t]) if t in city_links else t for t in towns])}</div>' for i, (r, towns) in enumerate(REGIONS))
-    body = hero([("Areas we cover", None)], ["Mobile tyre fitting", "nationwide"], m["lede"], pills=[("pin", "Cities, towns & motorways"), ("clock", "24/7 emergency cover")])
+    body = hero([("Areas we cover", None)], ["Mobile tyre fitting", "nationwide"], m["lede"], kicker="Areas we cover", pills=[("pin", "Cities, towns & motorways"), ("clock", "24/7 emergency cover")])
     body += sec(f'''{head("Our fleet", "Vans out across the UK", "Drag and zoom to explore. Click a city to see it up close.", em="the UK")}
 <div class="fleet-grid" data-reveal style="--i:1"><div class="fleet-box"><div id="fleetMap" role="region" aria-label="Map of UK cities we cover"></div><button type="button" class="fleet-reset" id="fleetReset">&#8634; Whole UK</button><div class="legend" aria-hidden="true"><span><i></i>Cities</span><span><i class="v"></i>Vans</span><span><i class="m"></i>Motorways</span></div></div>
 <aside class="feed"><span class="eyebrow">Dispatch</span><h3>On the road</h3><ul id="feed" aria-live="off"></ul><div class="count"><span id="feedN">163</span><small>Stops</small></div></aside></div>''', sid="fleet")
@@ -372,7 +386,7 @@ def areas():
 
 def about():
     a = ABOUT
-    body = hero([("About us", None)], a["h1"], a["lede"], pills=[("pin", "Nationwide UK"), ("clock", "Open 24/7"), ("tag", "No hidden charges")])
+    body = hero([("About us", None)], a["h1"], a["lede"], kicker="About EliteCross mobile tyre fitting", pills=[("pin", "Nationwide UK"), ("clock", "Open 24/7"), ("tag", "No hidden charges")])
     body += sec(f'''<div class="about"><div data-reveal><span class="eyebrow">Our story</span><h2 style="margin:14px 0 26px">No garage. <em>No waiting.</em></h2>{"".join(f"<p>{x}</p>" for x in a["story"])}</div>
 <div class="about-visual" data-reveal style="--i:2"><img src="../../shared/logo-480.webp" alt="" width="460" height="460" loading="lazy"></div></div>''')
     body += sec(split("Our promise", "Every job, every time", a["promise_intro"], plate("What you can count on", a["promise"]), rev=True, em="every time"), "carbon")
@@ -404,7 +418,7 @@ def contact():
   </form>
   <div class="done" hidden><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><h2>Nearly there</h2><p>Tap below to send your details on WhatsApp. Need us right now? Call <span data-phone></span>.</p><a class="pill pill-wa" data-send href="#" target="_blank" rel="noopener"><span class="pi"><span data-wa-ic></span></span><b><small>Tap to send</small>Send on WhatsApp</b></a></div>
 </div></div>'''
-    body = hero([("Contact", None)], ["Get in touch.", "We're here 24/7"], m["lede"], pills=[("clock", "Open 24 hours, 7 days"), ("pin", "Nationwide cover"), ("tag", "No hidden charges")])
+    body = hero([("Contact", None)], ["Get in touch.", "We're here 24/7"], m["lede"], kicker="Contact EliteCross", pills=[("clock", "Open 24 hours, 7 days"), ("pin", "Nationwide cover"), ("tag", "No hidden charges")])
     body += sec(head("Talk to a real person", "Any time, any way", "For the fastest help, call. For quotes and bookings, WhatsApp, email or the form below work just as well.", em="any way") + tiles(cards, four=True))
     body += sec(f'''<div class="cform-wrap"><div data-reveal><span class="eyebrow">What happens next</span><h2 style="margin:14px 0 30px">Three steps to <em>sorted</em></h2>
 {steps([("We get your message", "Your details arrive with our team straight away."), ("We call you back", "We confirm the tyre, the price and an arrival time."), ("A fitter comes to you", "Home, work or roadside. You don't need to move the car.")]).replace('class="checkpoints"', 'class="checkpoints" style="grid-template-columns:1fr;gap:26px"')}
@@ -420,7 +434,7 @@ def legal(key):
     prose = "".join(f'<h2 id="s{i}">{e(h)}</h2>{b}' for i, (h, b) in enumerate(L["sections"]))
     body = hero([(L["crumb"], None)], L["h1"], L["lede"])
     body += sec(f'''<div class="legal-grid"><nav class="toc" aria-label="On this page">{toc}</nav>
-<article class="prose"><p class="legal-note">Last updated: {L["updated"]}. EliteCross Ltd · <a href="mailto:elitecrossltd@gmail.com">elitecrossltd@gmail.com</a> · <a href="tel:07598714730">07598 714730</a></p>{prose}</article></div>''')
+<article class="prose"><p class="legal-note">Last updated: {L["updated"]}. EliteCross Ltd · <a data-email href="#"></a> · <a data-tel href="#" data-phone></a></p>{prose}</article></div>''')
     return page(key, L["title"], L["desc"], body)
 
 
@@ -430,24 +444,50 @@ C = {k: re.search(k + r': "([^"]+)"', _DATA).group(1) for k in ("phone", "tel", 
 WA_URL = "https://wa.me/" + C["whatsapp"] + "?text=" + "Hi%20EliteCross%2C%20I%20need%20a%20mobile%20tyre%20fitter."
 
 
-def bake(html_text):
-    """Write the phone number, email, call/WhatsApp links and counter values into the HTML itself,
+def _fallbacks():
+    """Plain HTML for sections the scripts build, so search engines and page readers see the content.
+    The scripts replace these with the animated versions."""
+    D = seo.EC
+    slug = {"emergency": "mobile-tyre-replacement", "flat": "mobile-puncture-repair", "roadside": "mobile-tyre-replacement",
+            "puncture": "mobile-puncture-repair", "doorstep": "mobile-tyre-fitting", "sameday": "mobile-tyre-fitting",
+            "work": "mobile-tyre-fitting", "nationwide": "mobile-tyre-fitting", "tech": "mobile-tyre-fitter",
+            "locknut": "locking-wheel-nut-removal", "ev": "tesla-and-electric-vehicle-tyre-fitting"}
+    svc = "".join(f'<article class="svc"><div class="flip"><div class="face front"><span class="tag">{e(D["cats"][x["cat"]])}</span><h3>{e(x["title"])}</h3><p>{e(x["long"])}</p>'
+                  + (f'<a class="hint" href="{{P}}{slug[x["id"]]}/">More about {e(x["title"].lower())}</a>' if x["id"] in slug else "") + "</div></div></article>" for x in D["services"])
+    why = "".join(f'<article class="wcard"><span class="n">0{i + 1}</span><h3>{e(f["title"])}</h3><p>{e(f["text"])}</p></article>' for i, f in enumerate(D["features"]))
+    stp = "".join(f'<div class="cp"><div class="dot"></div><span class="n">STEP 0{i + 1}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></div>' for i, x in enumerate(D["steps"]))
+    half = (len(D["brands"]) + 1) // 2
+    row = lambda a: "".join(f"<span>{e(b)}</span>" for b in a)
+    cit = "".join(f"<span>{e(c)}</span>" for c in D["cities"])
+    return {"sgrid": svc, "whyGrid": why, "why": why, "cps": stp, "rowA": row(D["brands"][:half]), "rowB": row(D["brands"][half:]), "cities": cit}
+
+
+FALLBACK = _fallbacks()
+
+
+def bake(html_text, p="../"):
+    """Write the phone number, email, call/WhatsApp links, counters and the script-built sections into the HTML,
     so they show without JavaScript (search engines, link previews, page readers)."""
     def tag(m):
         t = m.group(0)
         if "data-tel" in t:
-            t = t.replace('href="#"', f'href="tel:{C["tel"]}"')
+            t = re.sub(r'href="[^"]*"', f'href="tel:{C["tel"]}"', t)
         if re.search(r"\bdata-wa\b", t):
-            t = t.replace('href="#"', f'href="{WA_URL}"')
+            t = re.sub(r'href="[^"]*"', f'href="{WA_URL}"', t)
             if "target=" not in t:
                 t = t[:-1] + ' target="_blank" rel="noopener">'
         if "data-mail" in t or ("data-email" in t and t.startswith("<a")):
-            t = t.replace('href="#"', f'href="mailto:{C["email"]}"')
+            t = re.sub(r'href="[^"]*"', f'href="mailto:{C["email"]}"', t)
         return t
     html_text = re.sub(r"<a\b[^>]*>", tag, html_text)
-    html_text = re.sub(r"(<[a-z]+\b[^>]*\bdata-phone\b[^>]*>)(</)", lambda m: m.group(1) + C["phone"] + m.group(2), html_text)
-    html_text = re.sub(r"(<[a-z]+\b[^>]*\bdata-email\b[^>]*>)(</)", lambda m: m.group(1) + C["email"] + m.group(2), html_text)
+    html_text = re.sub(r"(<[a-z]+\b[^>]*\bdata-phone\b[^>]*>)[^<]*(</)", lambda m: m.group(1) + C["phone"] + m.group(2), html_text)
+    html_text = re.sub(r"(<[a-z]+\b[^>]*\bdata-email\b[^>]*>)[^<]*(</)", lambda m: m.group(1) + C["email"] + m.group(2), html_text)
     html_text = re.sub(r'(data-count="(\d+)">)0<', lambda m: m.group(1) + m.group(2) + "<", html_text)
+    pre = "" if p == "" else p
+    for key, inner in FALLBACK.items():
+        attr = "data-why" if key == "why" else f'id="{key}"'
+        html_text = re.sub(r"(<div\b[^>]*" + attr + r"[^>]*>)(?:<!--fb-->.*?<!--/fb-->)?(</div>)",
+                           lambda m: m.group(1) + "<!--fb-->" + inner.replace("{P}", pre) + "<!--/fb-->" + m.group(2), html_text, flags=re.S)
     return html_text
 
 
@@ -455,15 +495,27 @@ def write(slug, content):
     d = os.path.join(ROOT, slug)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(bake(content))
+        f.write(bake(content, "../" if slug != "404" else "/"))
 
 
 def patch_home():
     path = os.path.join(ROOT, "index.html")
     s = open(path, encoding="utf-8").read()
+    title, desc = seo.META[""]
+    desc = seo.with_phone(desc)
+    FAQ_HOME = [("Do you offer 24 hour mobile tyre fitting?", "Yes. We answer 24 hours a day, 7 days a week, including weekends and bank holidays, and send a mobile technician to your home, workplace or roadside."),
+                ("Which areas do you cover?", "We cover cities, towns and motorways across England, Scotland, Wales and Northern Ireland, including London, Birmingham, Manchester, Leeds, Glasgow and Bristol."),
+                ("Can you repair a puncture instead of replacing the tyre?", "Often, yes. We inspect the tyre first and repair it to the British Standard BS AU 159 when the damage is in the repairable area. If not, we replace it on the spot."),
+                ("Do you fit tyres on electric cars and vans?", "Yes. We fit tyres on cars, vans, SUVs, 4x4s, run-flats and electric vehicles including Tesla.")]
+    schema = seo.graph("", title, desc, faqs=FAQ_HOME, home=True, cities=[c["name"] for c in CITIES])
+    s = re.sub(r"<title>.*?(?=<link rel=\"preconnect\")", lambda m: seo.head_tags("", title, desc, "", schema) + "\n", s, count=1, flags=re.S)
+    s = s.replace('<h1><span class="ln">', '<h1><span class="kick">24/7 mobile tyre fitting across the UK</span><span class="ln">', 1)
+    if 'id="homeFaq"' not in s:
+        s = s.replace('<section class="final">', '<section class="sec carbon" id="homeFaq"><div class="wrap">' + head("Questions", "Mobile tyre fitting, answered", center=True, em="answered") + faq(FAQ_HOME) + "</div></section>\n\n<section class=\"final\">", 1)
+    _CTX.clear()
     s = re.sub(r'<header class="hdr".*?</nav>\n(?=\n<main)', lambda m: nav_html("") + "\n", s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", lambda m: footer_html(""), s, count=1, flags=re.S)
-    open(path, "w", encoding="utf-8", newline="\n").write(bake(s))
+    open(path, "w", encoding="utf-8", newline="\n").write(bake(s, ""))
 
 
 if __name__ == "__main__":
@@ -478,4 +530,19 @@ if __name__ == "__main__":
     for k in LEGAL:
         write(k, legal(k))
     patch_home()
+    _CTX.clear()
+    nf = hero([("Page not found", None)], ["Wrong turn.", "Let's get you back"], "That page doesn't exist or has moved. Use the menu, or call us and we'll sort your tyres anyway.", kicker="Page not found")
+    nf = nf.replace('href="../"', 'href="/"')
+    _CTX.clear()
+    write("404", page("404", "Page not found | EliteCross", "Page not found.", nf + final(), p="/", noindex=True))
+    os.replace(os.path.join(ROOT, "404", "index.html"), os.path.join(ROOT, "404.html"))
+    os.rmdir(os.path.join(ROOT, "404"))
+    slugs = [""] + [x["slug"] for x in SERVICES] + ["our-services", "areas-we-cover", "about-us", "contact-us"] + [c["slug"] for c in CITIES] + list(LEGAL)
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(seo.sitemap(slugs))
+    open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(seo.ROBOTS)
+    open(os.path.join(ROOT, ".htaccess"), "w", encoding="utf-8", newline="\n").write(seo.HTACCESS)
+    sh = os.path.join(HERE, "..", "shared")
+    seo.social_image(os.path.join(sh, "og.jpg"), os.path.join(sh, "logo-480.webp"))
+    from PIL import Image
+    Image.open(os.path.join(sh, "logo-480.webp")).convert("RGBA").resize((180, 180), Image.LANCZOS).save(os.path.join(sh, "logo-180.png"), optimize=True)
     print("built", len(SERVICES) + len(CITIES) + 4 + len(LEGAL), "pages")
