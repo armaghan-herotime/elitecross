@@ -49,7 +49,7 @@ window.EC = (function () {
     { icon: "shield", title: "No surprises", text: "Clear quotes, no hidden extras." },
   ];
 
-  var brands = ["Michelin", "Pirelli", "Continental", "Goodyear", "Dunlop", "Bridgestone", "Hankook", "Yokohama", "Falken", "Toyo", "Kumho", "Nexen", "Firestone", "Uniroyal", "Avon", "Landsail", "Davanti", "Roadstone", "Triangle", "Linglong"];
+  var brands = ["Michelin", "Pirelli", "Continental", "Goodyear", "Dunlop", "Bridgestone", "Hankook", "Yokohama", "Falken", "Toyo", "Kumho", "Nexen", "Firestone", "Uniroyal", "Avon", "Maxxis", "GT Radial", "Landsail", "Davanti", "Roadstone", "Triangle", "Linglong"];
 
   var cities = ["London", "Birmingham", "Manchester", "Leeds", "Liverpool", "Sheffield", "Bristol", "Nottingham", "Leicester", "Reading", "Essex", "Glasgow", "Edinburgh", "Cardiff", "Newcastle", "Southampton", "Coventry", "Bradford", "Milton Keynes", "Oxford", "Cambridge", "Brighton", "Kent", "Surrey"];
 
@@ -160,5 +160,9 @@ window.EC = (function () {
     });
   }
 
-  return { contact: contact, services: services, cats: cats, steps: steps, features: features, brands: brands, cities: cities, icon: icon, WA: WA, esc: esc, reduced: reduced, reveal: reveal, wireContacts: wireContacts, validate: validate, submitLead: submitLead, cookieBanner: cookieBanner, UK_POSTCODE: UK_POSTCODE };
+  // brand logo cards for the marquee rows; logos live in shared/brands/<name>.webp
+  function brandCards(arr, base){
+    return arr.map(function(b){ return '<span class="bt"><img src="' + base + 'brands/' + b.toLowerCase().replace(/ /g, "-") + '.webp" alt="' + b + ' tyres" width="180" height="60" loading="lazy" decoding="async"></span>'; }).join("");
+  }
+  return { brandCards: brandCards, contact: contact, services: services, cats: cats, steps: steps, features: features, brands: brands, cities: cities, icon: icon, WA: WA, esc: esc, reduced: reduced, reveal: reveal, wireContacts: wireContacts, validate: validate, submitLead: submitLead, cookieBanner: cookieBanner, UK_POSTCODE: UK_POSTCODE };
 })();

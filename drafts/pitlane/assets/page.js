@@ -97,7 +97,7 @@
   $$("[data-why]").forEach(function(g){ g.innerHTML = E.features.map(function(f, i){ return '<article class="wcard" data-reveal style="--i:' + i + '"><span class="n">0' + (i + 1) + "</span>" + E.icon(f.icon) + "<h3>" + f.title + "</h3><p>" + f.text + "</p></article>"; }).join(""); });
   if ($("#rowA")) {
     var half = Math.ceil(E.brands.length / 2);
-    var row = function(arr){ var x = arr.map(function(b){ return "<span>" + b + "</span>"; }).join(""); return x + x; };
+    var row = function(arr){ var x = E.brandCards(arr, base); return x + x; };
     $("#rowA").innerHTML = row(E.brands.slice(0, half)); $("#rowB").innerHTML = row(E.brands.slice(half));
   }
 

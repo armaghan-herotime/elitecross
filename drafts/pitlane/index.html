@@ -126,6 +126,7 @@
         <button type="button" class="fleet-reset" id="fleetReset">&#8634; Whole UK</button>
         <div class="legend" aria-hidden="true"><span><i></i>Cities</span><span><i class="v"></i>Vans</span><span><i class="m"></i>Motorways</span></div>
       </div>
+      <p class="map-credit">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
       <aside class="feed">
         <span class="eyebrow">Dispatch</span>
         <h3>On the road</h3>
@@ -173,8 +174,8 @@
 
 <section class="brands" aria-label="Tyre brands">
   <h2 data-reveal>Premium, mid-range &amp; budget brands fitted</h2>
-  <div class="row" id="rowA"><!--fb--><span>Michelin</span><span>Pirelli</span><span>Continental</span><span>Goodyear</span><span>Dunlop</span><span>Bridgestone</span><span>Hankook</span><span>Yokohama</span><span>Falken</span><span>Toyo</span><!--/fb--></div>
-  <div class="row rev" id="rowB"><!--fb--><span>Kumho</span><span>Nexen</span><span>Firestone</span><span>Uniroyal</span><span>Avon</span><span>Landsail</span><span>Davanti</span><span>Roadstone</span><span>Triangle</span><span>Linglong</span><!--/fb--></div>
+  <div class="row" id="rowA"><!--fb--><span class="bt"><img src="../shared/brands/michelin.webp" alt="Michelin tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/pirelli.webp" alt="Pirelli tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/continental.webp" alt="Continental tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/goodyear.webp" alt="Goodyear tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/dunlop.webp" alt="Dunlop tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/bridgestone.webp" alt="Bridgestone tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/hankook.webp" alt="Hankook tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/yokohama.webp" alt="Yokohama tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/falken.webp" alt="Falken tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/toyo.webp" alt="Toyo tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/kumho.webp" alt="Kumho tyres" width="180" height="60" loading="lazy" decoding="async"></span><!--/fb--></div>
+  <div class="row rev" id="rowB"><!--fb--><span class="bt"><img src="../shared/brands/nexen.webp" alt="Nexen tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/firestone.webp" alt="Firestone tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/uniroyal.webp" alt="Uniroyal tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/avon.webp" alt="Avon tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/maxxis.webp" alt="Maxxis tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/gt-radial.webp" alt="GT Radial tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/landsail.webp" alt="Landsail tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/davanti.webp" alt="Davanti tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/roadstone.webp" alt="Roadstone tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/triangle.webp" alt="Triangle tyres" width="180" height="60" loading="lazy" decoding="async"></span><span class="bt"><img src="../shared/brands/linglong.webp" alt="Linglong tyres" width="180" height="60" loading="lazy" decoding="async"></span><!--/fb--></div>
 </section>
 
 <section class="sec" id="coverage">
@@ -309,7 +310,7 @@
 
   // brands
   var half = Math.ceil(E.brands.length / 2);
-  function row(arr){ var x = arr.map(function(b){ return "<span>" + b + "</span>"; }).join(""); return x + x; }
+  function row(arr){ var x = E.brandCards(arr, "../shared/"); return x + x; }
   $("#rowA").innerHTML = row(E.brands.slice(0, half)); $("#rowB").innerHTML = row(E.brands.slice(half));
 
   // coverage: LED gantry cycles cities (from Roadside)

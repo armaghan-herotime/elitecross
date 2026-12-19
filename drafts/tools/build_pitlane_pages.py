@@ -372,7 +372,7 @@ def areas():
     regs = "".join(f'<div class="region" data-reveal style="--i:{i % 3}"><h3>{e(r)} <em>{len(towns)} areas</em></h3>{chips([(t, city_links[t]) if t in city_links else t for t in towns])}</div>' for i, (r, towns) in enumerate(REGIONS))
     body = hero([("Areas we cover", None)], ["Mobile tyre fitting", "nationwide"], m["lede"], kicker="Areas we cover", pills=[("pin", "Cities, towns & motorways"), ("clock", "24/7 emergency cover")])
     body += sec(f'''{head("Our fleet", "Vans out across the UK", "Drag and zoom to explore. Click a city to see it up close.", em="the UK")}
-<div class="fleet-grid" data-reveal style="--i:1"><div class="fleet-box"><div id="fleetMap" role="region" aria-label="Map of UK cities we cover"></div><button type="button" class="fleet-reset" id="fleetReset">&#8634; Whole UK</button><div class="legend" aria-hidden="true"><span><i></i>Cities</span><span><i class="v"></i>Vans</span><span><i class="m"></i>Motorways</span></div></div>
+<div class="fleet-grid" data-reveal style="--i:1"><div class="fleet-box"><div id="fleetMap" role="region" aria-label="Map of UK cities we cover"></div><button type="button" class="fleet-reset" id="fleetReset">&#8634; Whole UK</button><div class="legend" aria-hidden="true"><span><i></i>Cities</span><span><i class="v"></i>Vans</span><span><i class="m"></i>Motorways</span></div></div><p class="map-credit">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
 <aside class="feed"><span class="eyebrow">Dispatch</span><h3>On the road</h3><ul id="feed" aria-live="off"></ul><div class="count"><span id="feedN">163</span><small>Stops</small></div></aside></div>''', sid="fleet")
     body += sec(head("Cities & towns", "Where we work", "Gold names have their own local page. We also cover the towns and villages around every area listed.", em="work") + f'<div class="regions">{regs}</div>', "carbon")
     body += sec(f'''<div class="cov-head" data-reveal><span class="eyebrow">Coverage check</span><h2 style="margin-top:14px">Are we near <em>you?</em></h2><p class="lede">Pop in your postcode, then call for an arrival time.</p></div>
@@ -457,7 +457,7 @@ def _fallbacks():
     why = "".join(f'<article class="wcard"><span class="n">0{i + 1}</span><h3>{e(f["title"])}</h3><p>{e(f["text"])}</p></article>' for i, f in enumerate(D["features"]))
     stp = "".join(f'<div class="cp"><div class="dot"></div><span class="n">STEP 0{i + 1}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></div>' for i, x in enumerate(D["steps"]))
     half = (len(D["brands"]) + 1) // 2
-    row = lambda a: "".join(f"<span>{e(b)}</span>" for b in a)
+    row = lambda a: "".join(f'<span class="bt"><img src="{{P}}../shared/brands/{b.lower().replace(" ", "-")}.webp" alt="{e(b)} tyres" width="180" height="60" loading="lazy" decoding="async"></span>' for b in a)
     cit = "".join(f"<span>{e(c)}</span>" for c in D["cities"])
     return {"sgrid": svc, "whyGrid": why, "why": why, "cps": stp, "rowA": row(D["brands"][:half]), "rowB": row(D["brands"][half:]), "cities": cit}
 
