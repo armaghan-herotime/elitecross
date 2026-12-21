@@ -521,11 +521,14 @@ def patch_home():
     FAQ_HOME = [("Do you offer 24 hour mobile tyre fitting?", "Yes. We answer 24 hours a day, 7 days a week, including weekends and bank holidays, and send a mobile technician to your home, workplace or roadside."),
                 ("Which areas do you cover?", "We cover cities, towns and motorways across England, Scotland, Wales and Northern Ireland, including London, Birmingham, Manchester, Leeds, Glasgow and Bristol."),
                 ("Can you repair a puncture instead of replacing the tyre?", "Often, yes. We inspect the tyre first and repair it to the British Standard BS AU 159 when the damage is in the repairable area. If not, we replace it on the spot."),
-                ("Do you fit tyres on electric cars and vans?", "Yes. We fit tyres on cars, vans, SUVs, 4x4s, run-flats and electric vehicles including Tesla.")]
+                ("Do you fit tyres on electric cars and vans?", "Yes. We fit tyres on cars, vans, SUVs, 4x4s, run-flats and electric vehicles including Tesla."),
+                ("Can you fit tyres at my home today?", "Usually, yes. Same day tyre fitting is available in most areas. Call with your tyre size and postcode and we confirm a time, then fit the tyres at your home or work."),
+                ("Can you remove a locking wheel nut without the key?", "Yes. If the locking wheel nut key is lost or broken, our fitter removes the nut with specialist tools at your location, then fits a standard nut and your tyre.")]
     schema = seo.graph("", title, desc, faqs=FAQ_HOME, home=True, cities=[c["name"] for c in CITIES])
     s = re.sub(r"<title>.*?(?=<link rel=\"preconnect\")", lambda m: seo.head_tags("", title, desc, "", schema) + "\n", s, count=1, flags=re.S)
-    s = s.replace('<h1><span class="ln">', '<h1><span class="kick">24/7 mobile tyre fitting across the UK</span><span class="ln">', 1)
-    if 'id="homeFaq"' not in s:
+    s = re.sub(r'<h1>(?:<span class="kick">[^<]*</span>)?<span class="ln">', '<h1><span class="kick">24/7 mobile tyre fitting near you</span><span class="ln">', s, count=1)
+    s = re.sub(r'<section class="sec carbon" id="homeFaq">.*?</section>\n\n', "", s, count=1, flags=re.S)
+    if True:
         s = s.replace('<section class="final">', '<section class="sec carbon" id="homeFaq"><div class="wrap">' + head("Questions", "Mobile tyre fitting, answered", center=True, em="answered") + faq(FAQ_HOME) + "</div></section>\n\n<section class=\"final\">", 1)
     _CTX.clear()
     s = re.sub(r'<header class="hdr".*?</nav>\n(?=\n<main)', lambda m: nav_html("") + "\n", s, count=1, flags=re.S)

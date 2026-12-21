@@ -27,8 +27,8 @@ PHONE = EC["contact"]["phone"]
 # Targets the main UK search phrases: "mobile tyre fitting (near me / <city>)", "emergency tyre fitting",
 # "24 hour mobile tyre fitting", "mobile puncture repair", "locking wheel nut removal", "tesla tyre fitting".
 META = {
-    "": ("Mobile Tyre Fitting 24/7 | Emergency Call-Out | EliteCross",
-         "24 hour mobile tyre fitting across the UK. Emergency call-out, puncture repair and new tyres fitted at your home, work or roadside."),
+    "": ("Mobile Tyre Fitting Near You 24/7 | Call-Out | EliteCross",
+         "24 hour mobile tyre fitting near you. Same day tyres fitted at home, work or roadside, puncture repair and emergency tyre replacement."),
     "our-services": ("Mobile Tyre Services UK | 24/7 Call-Out | EliteCross",
                      "16 mobile tyre services: emergency call-out, puncture repair, new tyres, locking wheel nut removal, EV and van tyres. Fitted where you are."),
     "areas-we-cover": ("Areas We Cover | Mobile Tyre Fitting Across the UK",
@@ -37,18 +37,18 @@ META = {
                  "EliteCross brings tyres, tools and trained technicians to your home, workplace or roadside, 24/7. No garage visit, no waiting room."),
     "contact-us": ("Contact EliteCross | 24/7 Mobile Tyre Fitting",
                    "Call or WhatsApp EliteCross any time for mobile tyre fitting, puncture repair or emergency roadside tyre help."),
-    "mobile-tyre-fitting": ("Mobile Tyre Fitting Near You | 24/7 | EliteCross",
-                            "New tyres supplied, fitted and balanced at your home, work or roadside. Budget to premium brands. 24/7 mobile tyre fitting."),
-    "mobile-tyre-fitter": ("Mobile Tyre Fitter Near Me | 24/7 Call-Out | EliteCross",
-                           "A trained mobile tyre fitter and fully kitted van sent to your home, workplace or roadside, day or night, anywhere in the UK."),
-    "mobile-puncture-repair": ("Mobile Puncture Repair Near Me | 24/7 | EliteCross",
+    "mobile-tyre-fitting": ("Car Tyres Fitted at Home | Mobile Tyre Fitting | EliteCross",
+                            "New car tyres supplied and fitted at home, work or roadside, often same day. Budget to premium brands. 24/7 mobile tyre fitting."),
+    "mobile-tyre-fitter": ("Mobile Tyre Fitter Near Me | 24 Hour Call-Out | EliteCross",
+                           "A local mobile tyre fitter and fully kitted van sent to your home, workplace or roadside, day or night. 24 hour tyre service."),
+    "mobile-puncture-repair": ("Mobile Puncture Repair Near Me | Flat Tyre | EliteCross",
                                "Puncture repaired at your home, work or roadside. We inspect first, repair to BS AU 159 where safe, or replace the tyre on the spot."),
-    "mobile-tyre-replacement": ("Emergency Tyre Replacement 24/7 | Mobile | EliteCross",
-                                "Blowout or flat you can't drive on? We bring a replacement tyre to you, day or night, anywhere in the UK. 24 hour call-out."),
-    "locking-wheel-nut-removal": ("Locking Wheel Nut Removal | Lost Key? | EliteCross",
+    "mobile-tyre-replacement": ("Emergency Tyre Replacement 24/7 | Roadside | EliteCross",
+                                "Blowout or flat you can't drive on? Mobile tyre replacement at the roadside or at home, day or night. 24 hour emergency call-out."),
+    "locking-wheel-nut-removal": ("Locking Wheel Nut Removal Near Me | Lost Key | EliteCross",
                                   "Lost or broken locking wheel nut key? We remove locking nuts at your location with specialist tools, then fit your tyre."),
-    "tesla-and-electric-vehicle-tyre-fitting": ("Tesla & EV Tyre Fitting | Mobile Service | EliteCross",
-                                                "Mobile tyre fitting for Tesla and electric cars. EV-rated tyres, correct jacking points and careful fitting at home or work."),
+    "tesla-and-electric-vehicle-tyre-fitting": ("Tesla & Electric Car Tyres Fitted at Home | EliteCross",
+                                                "Electric car tyres and Tesla tyre fitting at home or work. EV-rated tyres, correct jacking points and careful mobile fitting."),
     "privacy-policy": ("Privacy Policy | EliteCross", "How EliteCross Ltd collects, uses and protects your personal information."),
     "terms-and-conditions": ("Terms & Conditions | EliteCross", "The terms that apply when you book mobile tyre fitting or roadside help from EliteCross Ltd."),
     "cookie-policy": ("Cookie Policy | EliteCross", "Which cookies the EliteCross website uses and how to control them."),
@@ -57,7 +57,7 @@ META = {
 
 def city_meta(name):
     return (f"Mobile Tyre Fitting {name} | 24/7 Call-Out | EliteCross",
-            f"24/7 mobile tyre fitting in {name}. Puncture repair, emergency tyre replacement and new tyres fitted at your home, work or roadside.")
+            f"24/7 mobile tyre fitting in {name}. A local mobile tyre fitter for puncture repair, emergency tyre replacement and tyres fitted at home.")
 
 
 def with_phone(desc):
