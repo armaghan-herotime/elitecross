@@ -558,6 +558,7 @@ if __name__ == "__main__":
     slugs = [""] + [x["slug"] for x in SERVICES] + ["our-services", "areas-we-cover", "about-us", "contact-us"] + [c["slug"] for c in CITIES] + list(LEGAL)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(seo.sitemap(slugs))
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(seo.ROBOTS)
+    open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8", newline="\n").write(seo.llms([c["name"] for c in CITIES]))
     open(os.path.join(ROOT, ".htaccess"), "w", encoding="utf-8", newline="\n").write(seo.HTACCESS)
     sh = os.path.join(HERE, "..", "shared")
     seo.social_image(os.path.join(sh, "og.jpg"), os.path.join(sh, "logo-480.webp"))

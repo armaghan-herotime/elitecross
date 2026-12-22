@@ -159,6 +159,36 @@ def sitemap(slugs):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
 
 
+def llms(cities):
+    """llms.txt (llmstxt.org): a plain map of the site for AI assistants and answer engines."""
+    c = EC["contact"]
+    link = lambda slug, name: f"- [{name}]({url(slug)}): {META[slug][1]}"
+    svc = [("mobile-tyre-fitting", "Mobile tyre fitting"), ("mobile-tyre-fitter", "Mobile tyre fitter"),
+           ("mobile-puncture-repair", "Mobile puncture repair"), ("mobile-tyre-replacement", "Emergency tyre replacement"),
+           ("locking-wheel-nut-removal", "Locking wheel nut removal"), ("tesla-and-electric-vehicle-tyre-fitting", "Tesla and electric vehicle tyre fitting")]
+    out = ["# EliteCross Mobile Tyre Fitting", "",
+           "> 24/7 mobile tyre fitting and emergency roadside tyre help across the UK. A technician and fully kitted van come to the customer's home, workplace or roadside to repair punctures, replace tyres and fit new tyres. No garage visit needed.", "",
+           "Key facts:", "",
+           "- Business: EliteCross Ltd, trading as EliteCross Mobile Tyre Fitting",
+           "- Open: 24 hours a day, 7 days a week, including weekends and bank holidays",
+           "- Coverage: nationwide across England, Scotland, Wales and Northern Ireland, with local pages for " + ", ".join(cities),
+           f"- Phone and WhatsApp: {c['phone']} (call or message any time)",
+           f"- Email: {c['email']}",
+           "- Services (" + str(len(EC["services"])) + "): " + "; ".join(s["title"] for s in EC["services"]),
+           "- Tyre brands: " + ", ".join(EC["brands"]) + " and more, budget to premium",
+           "- Vehicles: cars, vans, SUVs, 4x4s, run-flats, electric vehicles including Tesla",
+           "- Puncture repairs follow British Standard BS AU 159; tyres that cannot be safely repaired are replaced on the spot",
+           "- How to book: call or WhatsApp with the tyre size (or say you don't know it) and postcode, or use the form on any page", "",
+           "## Main pages", "",
+           link("", "Home"), link("our-services", "Our services"), link("areas-we-cover", "Areas we cover"),
+           link("about-us", "About us"), link("contact-us", "Contact us"), "",
+           "## Services", ""] + [link(s, n) for s, n in svc] + ["", "## Local areas", ""]
+    out += [f"- [Mobile tyre fitting in {n}]({url('mobile-tyre-fitting-in-' + n.lower())}): {city_meta(n)[1]}" for n in cities]
+    out += ["", "## Optional", "", link("privacy-policy", "Privacy policy"), link("terms-and-conditions", "Terms and conditions"),
+            link("cookie-policy", "Cookie policy"), f"- [Sitemap]({SITE}/sitemap.xml): every page on the site", ""]
+    return "\n".join(out)
+
+
 ROBOTS = f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {SITE}/sitemap.xml\n"
 
 # IONOS runs Apache: https + one host name, real 404s, compression and browser caching.
